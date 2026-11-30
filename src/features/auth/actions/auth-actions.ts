@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 "use server";
 
 import { requireAuth } from "@/src/lib/auth-server";
@@ -94,3 +95,7 @@ export async function changePasswordAction(input: ChangePasswordInput) {
   return result
   
 }
+=======
+// Los flujos públicos solo se sirven a través del handler HTTP de Better Auth.
+export {};
+>>>>>>> origin/23-nov

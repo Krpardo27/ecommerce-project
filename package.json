@@ -6,20 +6,25 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/features/admin/catalog-table.test.ts src/features/admin/categories/*.test.ts src/features/admin/dashboard/period.test.ts src/features/admin/pages/*.test.ts src/features/admin/products/*.test.ts src/features/admin/products/actions/*.test.ts prisma/catalog.test.ts src/features/products/catalog-filters.test.ts src/features/auth/services/*.test.ts src/features/contact/draft.test.ts src/features/favoritos/*.test.ts src/features/checkout/*.test.ts src/emails/templates/*.test.ts src/emails/services/*.test.ts src/shared/components/forms/Form.test.tsx"
   },
   "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.0",
+    "@fontsource/lato": "^5.3.0",
     "@hookform/resolvers": "^5.2.2",
-    "@prisma/adapter-pg": "^7.8.0",
-    "@prisma/client": "^7.8.0",
-    "better-auth": "^1.6.9",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@tanstack/react-table": "^8.21.3",
+    "better-auth": "^1.7.27",
     "clsx": "^2.1.1",
     "dotenv": "^17.4.2",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.38.0",
-    "next": "16.2.4",
-    "nodemailer": "^8.0.7",
+    "next": "16.4.6",
+    "nodemailer": "^10.6.1",
     "pg": "^8.20.0",
     "react": "19.2.4",
     "react-countdown": "^2.3.6",
@@ -27,9 +32,17 @@
     "react-hook-form": "^7.75.0",
     "react-icons": "^5.6.0",
     "react-toastify": "^11.2.0",
-    "slugify": "^1.6.9",
-    "zod": "^4.4.2",
+    "recharts": "^3.11.1",
+    "resend": "^6.39.0",
+    "sonner": "^2.0.8",
+    "sweetalert2": "^11.26.26",
+    "zod": "^4.6.7",
     "zustand": "^5.0.12"
+  },
+  "overrides": {
+    "@prisma/config@7.10.1": {
+      "effect": "3.22.5"
+    }
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -39,8 +52,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.4",
-    "prisma": "^7.8.0",
+    "eslint-config-next": "16.4.6",
+    "prisma": "^7.10.1",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
     "typescript": "^5"

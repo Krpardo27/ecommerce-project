@@ -16,7 +16,10 @@ export type PasswordResetEmailData = {
 }
 
 export type EmailOptions = {
+<<<<<<< HEAD
   from: string
+=======
+>>>>>>> origin/23-nov
   to: string
   subject: string
   text: string

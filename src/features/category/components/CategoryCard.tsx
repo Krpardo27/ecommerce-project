@@ -12,11 +12,19 @@ export default function CategoryCard({ product }: CategoryCardProps) {
   return (
     <div
       key={product.id}
+<<<<<<< HEAD
       className="group h-[350px] rounded-xl bg-white shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden"
     >
       {/* IMAGE */}
       <div className="relative h-[200px] md:h-[220px] bg-neutral-100 flex items-center justify-center overflow-hidden">
         <div className="relative w-[140px] md:w-[160px] h-[180px] md:h-[200px]">
+=======
+      className="group h-87.5 rounded-xl bg-white shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden"
+    >
+      {/* IMAGE */}
+      <div className="relative h-50 md:h-55 bg-neutral-100 flex items-center justify-center overflow-hidden">
+        <div className="relative w-35 md:w-40 h-45 md:h-50">
+>>>>>>> origin/23-nov
           <Image
             src={product.image}
             alt={product.name}

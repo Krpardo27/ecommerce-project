@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/23-nov
 export type Category = {
   id: string;
   name: string;
@@ -46,4 +49,8 @@ export const categories: Category[] = [
     name: "Salud y Belleza",
     slug: "salud-belleza",
   },
+<<<<<<< HEAD
 ];
+=======
+];
+>>>>>>> origin/23-nov

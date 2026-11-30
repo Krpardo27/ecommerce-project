@@ -3,6 +3,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import "dotenv/config";
 import { categories } from "./data/categories";
 import { products } from "./data/products";
+<<<<<<< HEAD
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL!,
@@ -136,3 +137,23 @@ main()
     await prisma.$disconnect();
     process.exit(1);
   });
+=======
+import { seedCatalog } from "./catalog";
+
+async function main() {
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString?.trim()) throw new Error("Falta DATABASE_URL");
+  const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  try {
+    await seedCatalog(prisma, { categories, products });
+    console.log("Catálogo sincronizado.");
+  } finally {
+    await prisma.$disconnect();
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error("No se pudo sincronizar el catálogo:", error instanceof Error ? error.name : "Error");
+  process.exitCode = 1;
+});
+>>>>>>> origin/23-nov

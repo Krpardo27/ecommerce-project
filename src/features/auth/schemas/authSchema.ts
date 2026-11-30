@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { isValidRUT } from "@/src/utils/formatRUT";
+=======
+>>>>>>> origin/23-nov
 import z from "zod";
 
 export const BaseAuthSchema = z.object({
@@ -48,6 +51,7 @@ export const SignInSchema = BaseAuthSchema.pick({
     .min(1, { message: "La contraseña no puede ir vacía" }),
 });
 
+<<<<<<< HEAD
 export const CheckoutSchema = z.object({
   email: z.email({ message: "Email inválido" }),
   phone: z
@@ -104,6 +108,8 @@ export const OrderSchema = z.object({
 
   status: z.enum(["pending", "paid", "cancelled"]).default("pending"),
 });
+=======
+>>>>>>> origin/23-nov
 export const ForgotPasswordSchema = BaseAuthSchema.pick({
   email: true,
 });
@@ -134,5 +140,8 @@ export type SignInInput = z.infer<typeof SignInSchema>;
 export type ForgotPasswordInput = z.infer<typeof ForgotPasswordSchema>;
 export type SetPasswordInput = z.infer<typeof SetPasswordSchema>;
 export type ChangePasswordInput = z.infer<typeof ChangePasswordSchema>;
+<<<<<<< HEAD
 export type CheckoutInput = z.infer<typeof CheckoutSchema>;
 export type OrderSchema = z.infer<typeof OrderSchema>;
+=======
+>>>>>>> origin/23-nov

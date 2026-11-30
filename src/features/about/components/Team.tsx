@@ -3,8 +3,11 @@
 import React, { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
+<<<<<<< HEAD
 import { motion } from "framer-motion";
 import { FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa";
+=======
+>>>>>>> origin/23-nov
 import { team } from "./data/team";
 
 export default function Team() {
@@ -12,6 +15,10 @@ export default function Team() {
     {
       align: "center",
       containScroll: "trimSnaps",
+<<<<<<< HEAD
+=======
+      breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
+>>>>>>> origin/23-nov
     },
   );
 
@@ -40,6 +47,7 @@ export default function Team() {
   }, [emblaApi, update]);
 
   return (
+<<<<<<< HEAD
     <section className="py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
         {/* HEADER */}
@@ -141,10 +149,45 @@ export default function Team() {
 
         {/* DOTS */}
         <div className="mt-8 flex justify-center gap-2">
+=======
+    <section aria-labelledby="equipo-titulo" className="space-y-5 bg-white text-black">
+      <header>
+        <h2 id="equipo-titulo" className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Nuestro equipo creativo
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-black/70">
+          Las personas que dan forma a la estrategia, el diseño y la experiencia digital de la tienda.
+        </p>
+      </header>
+
+      <div id="equipo-perfiles" ref={emblaRef} className={emblaApi ? "overflow-hidden" : "overflow-x-auto"}>
+        <ul className={`flex gap-4 ${emblaApi ? "touch-pan-y touch-pinch-zoom" : ""}`}>
+          {team.map((member) => (
+            <li key={member.id} className="min-w-0 flex-none basis-[85%] sm:basis-[48%] lg:basis-[31%] xl:basis-[24%]">
+              <div className="relative h-64 border-b border-black/20 bg-black/5 sm:h-72">
+                <Image
+                  src={member.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1280px) 296px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 85vw"
+                  className="object-contain object-bottom"
+                />
+              </div>
+              <h3 className="mt-3 text-lg font-semibold">{member.name}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-black/70">{member.role}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {scrollSnaps.length > 1 && (
+        <div role="group" aria-label="Posiciones del carrusel de equipo" className="flex justify-center">
+>>>>>>> origin/23-nov
           {scrollSnaps.map((_, i) => (
             <button
               key={i}
               type="button"
+<<<<<<< HEAD
               onClick={() => emblaApi?.scrollTo(i)}
               aria-label={`Ir al slide ${i + 1}`}
               className={`
@@ -158,6 +201,19 @@ export default function Team() {
           ))}
         </div>
       </div>
+=======
+              aria-label={`Ir a la posición ${i + 1} de ${scrollSnaps.length}`}
+              aria-controls="equipo-perfiles"
+              aria-current={i === selectedIndex ? "true" : undefined}
+              onClick={() => emblaApi?.scrollTo(i)}
+              className="grid size-11 place-items-center text-black/60 hover:text-black focus-visible:outline-2 focus-visible:outline-[#ad3030] aria-current:text-[#ad3030]"
+            >
+              <span aria-hidden="true" className={`h-1 bg-current ${i === selectedIndex ? "w-6" : "w-2"}`} />
+            </button>
+          ))}
+        </div>
+      )}
+>>>>>>> origin/23-nov
     </section>
   );
 }

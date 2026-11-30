@@ -22,6 +22,7 @@ export async function promoteUserToAdminAction(input: PromoteToAdminInput) {
     };
   }
 
+<<<<<<< HEAD
   const user = await prisma.user.findUnique({
     where: { email: parsed.data.email },
     select: { id: true, role: true },
@@ -46,6 +47,21 @@ export async function promoteUserToAdminAction(input: PromoteToAdminInput) {
     data: { role: "admin" },
   });
 
+=======
+  try {
+    await prisma.$transaction(async tx => {
+      const target = await tx.user.update({
+        where: { email: parsed.data.email, emailVerified: true, role: "user", NOT: { banned: true } },
+        data: { role: "admin" },
+        select: { id: true },
+      });
+      await tx.session.deleteMany({ where: { userId: target.id } });
+    });
+  } catch {
+    return { error: "No se pudo asignar el rol.", success: "" };
+  }
+
+>>>>>>> origin/23-nov
   return {
     error: "",
     success: "Rol admin asignado correctamente",

@@ -1,11 +1,28 @@
+<<<<<<< HEAD
 import Header from "@/src/shared/components/layout/Header/Header";
 import Breadcrumbs from "@/src/shared/components/ui/Breadcrumbs";
+=======
+import { notFound } from "next/navigation";
+import { getCategories } from "@/src/features/products/catalog";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const category = (await getCategories()).find((item) => item.slug === slug);
+  if (!category) notFound();
+  return { title: category.name };
+}
+>>>>>>> origin/23-nov
 
 export default function CategoryLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+<<<<<<< HEAD
   return (
     <>
       <Header />
@@ -23,3 +40,7 @@ export default function CategoryLayout({
     </>
   );
 }
+=======
+  return children;
+}
+>>>>>>> origin/23-nov
