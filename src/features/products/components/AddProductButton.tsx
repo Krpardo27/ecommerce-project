@@ -1,12 +1,5 @@
 "use client";
 
-<<<<<<< HEAD
-import { Product } from "@/src/generated/prisma/client";
-import { useStore } from "@/src/store";
-
-type AddProductButtonProps = {
-  product: Product
-=======
 import type { CartItem } from "@/src/types";
 import { toast } from "sonner";
 import { useStore } from "@/src/store";
@@ -15,21 +8,11 @@ import { MAX_LINES, MAX_QUANTITY } from "@/src/features/cart/rules";
 
 type AddProductButtonProps = {
   product: Omit<CartItem, "quantity"> & { stock: number };
->>>>>>> origin/23-nov
 };
 
 export default function AddProductButton({ product }: AddProductButtonProps) {
   const addToCart = useStore((state) => state.addToCart);
 
-<<<<<<< HEAD
-  return (
-    <button
-      onClick={() => addToCart(product)}
-      type="button"
-      className="w-full py-2 text-sm font-semibold rounded-md bg-black text-white hover:bg-[#DB4444] transition-colors duration-200"
-    >
-      Añadir al carrito
-=======
   function add() {
     const result = addToCart(product, product.stock);
     const id = `cart-${product.id}`;
@@ -73,7 +56,6 @@ export default function AddProductButton({ product }: AddProductButtonProps) {
     >
       <FiShoppingBag aria-hidden="true" />{" "}
       {product.stock === 0 ? "Agotado" : "Añadir al carrito"}
->>>>>>> origin/23-nov
     </button>
   );
 }

@@ -18,11 +18,11 @@ const FormInput = forwardRef<HTMLInputElement, Props>(
           "focus:outline-none focus:border-[#DB4444] focus:ring-2 focus:ring-[#DB4444]/20",
           error && "border-red-500 focus:border-red-500 focus:ring-red-200",
           props.disabled && "bg-black/5 text-black/40 cursor-not-allowed",
-          className
+          className,
         )}
       />
     );
-  }
+  },
 );
 
 FormInput.displayName = "FormInput";

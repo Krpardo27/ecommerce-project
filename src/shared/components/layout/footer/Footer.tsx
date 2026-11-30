@@ -10,7 +10,9 @@ export default function Footer() {
           <div className="flex flex-col gap-4">
             <h2 className="text-xl font-bold">Exclusive</h2>
 
-            <Link href="/productos" className="underline">Explorar catálogo</Link>
+            <Link href="/productos" className="underline">
+              Explorar catálogo
+            </Link>
           </div>
 
           {/* 3️⃣ CUENTA */}
@@ -19,7 +21,9 @@ export default function Footer() {
 
             <ul className="flex flex-col gap-2 text-sm text-gray-400">
               <li>
-                <Link href="/mi-cuenta" className="hover:text-white">Mi cuenta</Link>
+                <Link href="/mi-cuenta" className="hover:text-white">
+                  Mi cuenta
+                </Link>
               </li>
               <li>
                 <Link href="/auth/login" className="hover:text-white">
@@ -56,7 +60,6 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-
         </div>
 
         {/* BOTTOM */}

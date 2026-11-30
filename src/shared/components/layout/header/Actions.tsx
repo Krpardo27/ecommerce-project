@@ -14,24 +14,29 @@ type Props = {
 };
 
 export function Actions({ user }: Props) {
-
-
   const cart = useStore((state) => state.cart);
-  const favorites = useFavorites((state) => state.hydrated ? state.ids.length : null);
+  const favorites = useFavorites((state) =>
+    state.hydrated ? state.ids.length : null,
+  );
 
   const itemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
     <div className="flex items-center gap-0.5 sm:gap-2">
-
       {/* Favoritos */}
       <Link
         href="/favoritos"
-        aria-label={favorites === null ? "Favoritos" : `Favoritos (${favorites})`}
+        aria-label={
+          favorites === null ? "Favoritos" : `Favoritos (${favorites})`
+        }
         className="relative group p-2 rounded-full hover:bg-[#D44444]/10 transition"
       >
         <FiHeart className="w-5 h-5 text-black group-hover:text-[#D44444] group-hover:scale-110 transition" />
-        {favorites !== null && favorites > 0 && <span className="absolute -top-1 -right-1 rounded-full bg-black px-1 text-xs text-white">{favorites}</span>}
+        {favorites !== null && favorites > 0 && (
+          <span className="absolute -top-1 -right-1 rounded-full bg-black px-1 text-xs text-white">
+            {favorites}
+          </span>
+        )}
       </Link>
 
       {/* Carrito */}
@@ -62,7 +67,6 @@ export function Actions({ user }: Props) {
       ) : (
         // ✅ LOGEADO
         <div className="flex items-center gap-2">
-
           {/* Avatar / nombre */}
           <span className="hidden max-w-24 truncate text-sm text-zinc-700 sm:block">
             {user.name}

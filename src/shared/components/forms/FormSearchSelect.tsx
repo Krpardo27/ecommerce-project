@@ -31,17 +31,17 @@ export default function FormSearchSelect({
   const [open, setOpen] = useState(false);
 
   const filtered = options.filter((o) =>
-    o.label.toLowerCase().includes(query.toLowerCase())
+    o.label.toLowerCase().includes(query.toLowerCase()),
   );
 
   return (
     <div className="relative">
       <input
-<<<<<<< HEAD
-        value={query}
-=======
-        value={open ? query : options.find(option => option.value === value)?.label ?? ""}
->>>>>>> origin/23-nov
+        value={
+          open
+            ? query
+            : (options.find((option) => option.value === value)?.label ?? "")
+        }
         onChange={(e) => {
           setQuery(e.target.value);
           setOpen(true);
@@ -57,18 +57,15 @@ export default function FormSearchSelect({
 
           error && "border-red-500 focus:border-red-500 focus:ring-red-200",
           disabled && "bg-black/5 text-black/40 cursor-not-allowed",
-          className
+          className,
         )}
       />
 
       {/* DROPDOWN */}
       {open && !disabled && (
         <div className="absolute z-50 mt-2 w-full bg-white border border-black/10 rounded-xl shadow-md max-h-60 overflow-y-auto">
-          
           {filtered.length === 0 && (
-            <div className="p-3 text-sm text-black">
-              Sin resultados
-            </div>
+            <div className="p-3 text-sm text-black">Sin resultados</div>
           )}
 
           {filtered.map((option) => (

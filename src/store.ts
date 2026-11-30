@@ -1,16 +1,6 @@
 import { create } from "zustand";
 import { Product } from "@/src/generated/prisma/client";
 import { CartItem } from "./types";
-<<<<<<< HEAD
-import { persist } from "zustand/middleware";
-
-interface Store {
-  cart: CartItem[];
-  hydrated: boolean;
-
-  addToCart: (product: Product) => void;
-  increaseQuantity: (id: Product["id"]) => void;
-=======
 import { createJSONStorage, persist } from "zustand/middleware";
 import { MAX_LINES, MAX_QUANTITY, restoreCart } from "./features/cart/rules";
 import { z } from "zod";
@@ -24,9 +14,11 @@ interface Store {
   requestKey: string | null;
   hydrated: boolean;
 
-  addToCart: (product: Omit<CartItem, "quantity">, availableStock: number) => AddResult;
+  addToCart: (
+    product: Omit<CartItem, "quantity">,
+    availableStock: number,
+  ) => AddResult;
   increaseQuantity: (id: Product["id"], availableStock: number) => void;
->>>>>>> origin/23-nov
   decreaseQuantity: (id: Product["id"]) => void;
   removeItem: (id: Product["id"]) => void;
   clearCart: () => void;
@@ -34,12 +26,6 @@ interface Store {
   setHydrated: () => void;
 }
 
-<<<<<<< HEAD
-export const useStore = create<Store>()(
-  persist(
-    (set) => ({
-      cart: [],
-=======
 export const CART_STORAGE = "cart-storage";
 let lastSnapshot: string | null | undefined;
 
@@ -69,71 +55,10 @@ export const useStore = create<Store>()(
     (set, get) => ({
       cart: [],
       requestKey: null,
->>>>>>> origin/23-nov
       hydrated: false,
 
       setHydrated: () => set({ hydrated: true }),
 
-<<<<<<< HEAD
-      addToCart: (product) => {
-        const { id, name, price, discountPrice, image } = product;
-
-        set((state) => {
-          const existing = state.cart.find((item) => item.id === id);
-
-          if (existing) {
-            return {
-              cart: state.cart.map((item) =>
-                item.id === id
-                  ? { ...item, quantity: item.quantity + 1 }
-                  : item,
-              ),
-            };
-          }
-
-          return {
-            cart: [
-              ...state.cart,
-              {
-                id,
-                name,
-                price: Number(price),
-                discountPrice,
-                image,
-                quantity: 1,
-              },
-            ],
-          };
-        });
-      },
-      increaseQuantity: (id) => {
-        set((state) => ({
-          cart: state.cart.map((item) =>
-            item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
-          ),
-        }));
-      },
-      decreaseQuantity: (id) => {
-        set((state) => ({
-          cart: state.cart
-            .map((item) =>
-              item.id === id ? { ...item, quantity: item.quantity - 1 } : item,
-            )
-            .filter((item) => item.quantity > 0),
-        }));
-      },
-      removeItem: (id) => {
-        set((state) => ({
-          cart: state.cart.filter((item) => item.id !== id),
-        }));
-      },
-      clearCart: () => set({ cart: [] }),
-    }),
-    {
-      name: "cart-storage",
-      onRehydrateStorage: () => (state) => {
-        state?.setHydrated();
-=======
       addToCart: (product, availableStock) => {
         syncCart();
         const { id, name, price, discountPrice, image } = product;
@@ -259,7 +184,6 @@ export const useStore = create<Store>()(
       },
       onRehydrateStorage: (initial) => () => {
         if (!initial.hydrated) initial.setHydrated();
->>>>>>> origin/23-nov
       },
     },
   ),

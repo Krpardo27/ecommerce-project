@@ -1,24 +1,13 @@
 import { betterAuth } from "better-auth";
-<<<<<<< HEAD
-=======
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { after } from "next/server";
 import { isIP } from "node:net";
->>>>>>> origin/23-nov
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./prisma";
 import { nextCookies } from "better-auth/next-js";
 import { admin } from "better-auth/plugins";
 import { AuthEmailService } from "../emails/services/AuthEmailService";
 
-<<<<<<< HEAD
-const adminUserIds = (process.env.BETTER_AUTH_ADMIN_USER_IDS ?? "")
-  .split(",")
-  .map((id) => id.trim())
-  .filter(Boolean);
-
-export const auth = betterAuth({
-=======
 import { profileName } from "../features/auth/schemas/profile-name";
 
 const limitedFlows = new Set([
@@ -74,41 +63,24 @@ export const auth = betterAuth({
       }
     }),
   },
->>>>>>> origin/23-nov
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
-<<<<<<< HEAD
-    customSyntheticUser: ({ coreFields, additionalFields, id }) => ({
-      ...coreFields,
-=======
     revokeSessionsOnPasswordReset: true,
     customSyntheticUser: ({ coreFields, additionalFields, id }) => ({
       ...coreFields,
       ...additionalFields,
->>>>>>> origin/23-nov
       role: "user",
       banned: false,
       banReason: null,
       banExpires: null,
-<<<<<<< HEAD
-      ...additionalFields,
-=======
->>>>>>> origin/23-nov
       id,
     }),
     sendResetPassword: async ({ user, url }) => {
       const { name, email } = user;
-<<<<<<< HEAD
-      await AuthEmailService.sendPasswordResetToken({
-        email,
-        name,
-        url,
-      });
-=======
       after(() =>
         AuthEmailService.sendPasswordResetToken({
           email,
@@ -116,18 +88,11 @@ export const auth = betterAuth({
           url,
         }),
       );
->>>>>>> origin/23-nov
     },
   },
   emailVerification: {
     sendOnSignUp: true,
     sendOnSignIn: true,
-<<<<<<< HEAD
-    autoSignInAfterVerification: true,
-    sendVerificationEmail: async ({ user, url }) => {
-      const { name, email } = user;
-      await AuthEmailService.sendVerificationEmail({ name, email, url });
-=======
     autoSignInAfterVerification: false,
     sendVerificationEmail: async ({ user, url }) => {
       const { name, email } = user;
@@ -136,16 +101,11 @@ export const auth = betterAuth({
       after(() =>
         AuthEmailService.sendVerificationEmail({ name, email, url: link.href }),
       );
->>>>>>> origin/23-nov
     },
   },
   plugins: [
     admin({
       defaultRole: "user",
-<<<<<<< HEAD
-      adminUserIds,
-=======
->>>>>>> origin/23-nov
     }),
     nextCookies(),
   ],

@@ -1,19 +1,3 @@
-<<<<<<< HEAD
-import HeaderMinimal from "@/src/shared/components/layout/Header/HeaderMinimal";
-
-export default function ShopLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <>
-      <HeaderMinimal />
-      <main className="min-h-dvh bg-[#f5f5f5]">{children}</main>
-    </>
-  );
-}
-=======
 import { Suspense, type ReactNode } from "react";
 import CategoryScroll from "@/src/features/products/components/CategoryScroll";
 import CartStorageSync from "@/src/features/cart/components/CartStorageSync";
@@ -49,4 +33,3 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
     </div>
   );
 }
->>>>>>> origin/23-nov

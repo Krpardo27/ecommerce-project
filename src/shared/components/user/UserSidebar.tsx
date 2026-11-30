@@ -1,22 +1,3 @@
-<<<<<<< HEAD
-import UserRoute from "./UserRoute";
-
-const userNavigation = [
-  { url: "/dashboard/profile", text: "Perfil" },
-  { url: "/dashboard/security", text: "Seguridad" },
-];
-
-export default function UserSidebar() {
-  return (
-    <div className="space-y-3">
-      <nav className="flex flex-col">
-        {userNavigation.map((link) => (
-          <UserRoute key={link.url} link={link} />
-        ))}
-      </nav>
-    </div>
-  );
-=======
 "use client";
 
 import Link from "next/link";
@@ -35,7 +16,11 @@ import MobileNavMenu from "../ui/MobileNavMenu";
 
 const links = [
   { href: "/mi-cuenta/mis-datos", label: "Mi perfil", icon: FiUser },
-  { href: "/mi-cuenta/pedidos", label: "Pedidos y seguimiento", icon: FiPackage },
+  {
+    href: "/mi-cuenta/pedidos",
+    label: "Pedidos y seguimiento",
+    icon: FiPackage,
+  },
   {
     href: "/mi-cuenta/direcciones",
     label: "Direcciones de entrega",
@@ -132,5 +117,4 @@ export default function UserSidebar({ name }: { name: string }) {
       </div>
     </aside>
   );
->>>>>>> origin/23-nov
 }

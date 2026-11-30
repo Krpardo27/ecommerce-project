@@ -1,19 +1,13 @@
 export default function FormErrors({
-<<<<<<< HEAD
   children,
+  id,
 }: {
   children: React.ReactNode;
+  id?: string;
 }) {
   return (
     <p
-=======
-  children, id,
-}: {
-  children: React.ReactNode; id?: string;
-}) {
-  return (
-    <p id={id}
->>>>>>> origin/23-nov
+      id={id}
       className="
         flex items-start gap-2
         rounded-md border border-red-200
