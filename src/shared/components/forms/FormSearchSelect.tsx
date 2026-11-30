@@ -37,7 +37,11 @@ export default function FormSearchSelect({
   return (
     <div className="relative">
       <input
+<<<<<<< HEAD
         value={query}
+=======
+        value={open ? query : options.find(option => option.value === value)?.label ?? ""}
+>>>>>>> origin/23-nov
         onChange={(e) => {
           setQuery(e.target.value);
           setOpen(true);

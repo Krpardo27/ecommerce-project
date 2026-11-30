@@ -4,11 +4,20 @@ import clsx from "clsx";
 type Props = FormHTMLAttributes<HTMLFormElement>;
 
 export default function Form(props: Props) {
+<<<<<<< HEAD
   const { children, className } = props;
 
   return (
     <form
       {...props}
+=======
+  const { children, className, method = "post", ...formProps } = props;
+
+  return (
+    <form
+      {...formProps}
+      method={method}
+>>>>>>> origin/23-nov
       className={clsx(
         "w-full",
         "flex flex-col",

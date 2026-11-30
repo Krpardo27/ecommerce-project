@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { auth } from "@/src/lib/auth";
 import {
   ChangePasswordInput,
@@ -162,3 +163,7 @@ class AuthService {
 }
 
 export const authService = new AuthService();
+=======
+// No ofrecer un adaptador público que eluda el limitador del handler HTTP.
+export {};
+>>>>>>> origin/23-nov

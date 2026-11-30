@@ -7,16 +7,26 @@ import {
   ForgotPasswordSchema,
 } from "../schemas/authSchema";
 import FormErrors from "@/src/shared/components/forms/FormErrors";
+<<<<<<< HEAD
 import { forgotPasswordAction } from "../actions/auth-actions";
+=======
+>>>>>>> origin/23-nov
 import {
   Form,
   FormInput,
   FormLabel,
   FormSubmit,
 } from "@/src/shared/components/forms";
+<<<<<<< HEAD
 import { toast } from "react-toastify";
 import Link from "next/link";
 import { FiLogIn, FiUserPlus } from "react-icons/fi";
+=======
+import { toast } from "sonner";
+import Link from "next/link";
+import { FiLogIn, FiUserPlus } from "react-icons/fi";
+import { requestReset } from "../services/auth-requests";
+>>>>>>> origin/23-nov
 
 export default function ForgotPasswordForm() {
   const {
@@ -29,7 +39,11 @@ export default function ForgotPasswordForm() {
   });
 
   const onSubmit = async (data: ForgotPasswordInput) => {
+<<<<<<< HEAD
     const { error, success } = await forgotPasswordAction(data);
+=======
+    const { error, success } = await requestReset(data);
+>>>>>>> origin/23-nov
 
     if (error) {
       toast.error(error);
