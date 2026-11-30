@@ -1,0 +1,266 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model SitePage {
+  id              Int       @id @default(autoincrement())
+  slug            String    @unique
+  title                String
+  description          String?
+  blocks               Json
+  publishedTitle       String?
+  publishedDescription String?
+  publishedBlocks      Json?
+  publishedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([publishedAt])
+}
+
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String
+  slug String @unique
+
+  parentId Int?
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+
+  products Product[]
+
+  @@index([slug])
+  @@index([parentId])
+}
+
+model Product {
+  id            Int    @id @default(autoincrement())
+  name          String
+  slug          String @unique
+  description   String
+  price         Int
+  discountPrice Int?
+  stock         Int    @default(0)
+  image         String
+
+  ratings Rating[]
+
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  collections ProductCollection[]
+
+  orderItems OrderProduct[]
+  inventoryMovements InventoryMovement[]
+
+  @@index([categoryId])
+}
+
+model Collection {
+  id   Int    @id @default(autoincrement())
+  name String
+  slug String @unique
+
+  products ProductCollection[]
+}
+
+model ProductCollection {
+  productId    Int
+  collectionId Int
+
+  product    Product    @relation(fields: [productId], references: [id])
+  collection Collection @relation(fields: [collectionId], references: [id])
+
+  @@id([productId, collectionId])
+}
+
+model Order {
+  id String @id @default(cuid())
+  requestKey String? @unique @db.Uuid
+  requestHash String?
+  guestHash String?
+
+  // Usuario (opcional)
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id])
+
+  // DATOS DEL CLIENTE 
+  email            String
+  phone            String
+  receiverName     String
+  receiverLastName String
+  rut              String
+
+  //  DIRECCIÓN 
+  region    String
+  commune   String
+  street    String
+  number    String
+  apartment String?
+
+  // TOTALES
+  subtotal Float
+  total    Float
+
+  // ESTADO
+  status String @default("pending")
+
+  //  RELACIÓN
+  items               OrderProduct[]
+  inventoryMovements InventoryMovement[]
+
+  // TIMESTAMPS
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, id])
+  @@index([guestHash, id])
+}
+
+model OrderProduct {
+  id String @id @default(cuid())
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id])
+
+  productId Int?
+  product   Product? @relation(fields: [productId], references: [id])
+
+  name  String
+  image String
+
+  price         Float
+  discountPrice Float?
+
+  quantity Int
+
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+enum InventoryMovementReason {
+  opening_balance
+  adjustment
+  correction
+  count
+  damaged
+  promotion_donation
+  received
+  return_restock
+  theft_or_loss
+  order
+  cancellation
+}
+
+model InventoryMovement {
+  id             Int                     @id @default(autoincrement())
+  productId      Int?
+  product        Product?                @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName    String
+  quantityChange Int
+  stockAfter     Int?
+  reason         InventoryMovementReason
+  note           String?
+  orderId        String?
+  order          Order?                  @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  actorId        String?
+  actor          User?                   @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorEmail     String?
+  createdAt      DateTime                @default(now())
+
+  @@index([productId, createdAt])
+  @@index([orderId])
+  @@index([actorId])
+}
+
+model Rating {
+  id        Int @id @default(autoincrement())
+  value     Int
+  productId Int
+
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([productId])
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  role          String?   @default("user")
+  banned        Boolean?  @default(false)
+  banReason     String?
+  banExpires    DateTime?
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  orders        Order[]
+  inventoryMovements InventoryMovement[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  impersonatedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
