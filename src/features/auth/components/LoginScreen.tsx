@@ -27,10 +27,10 @@ export default function LoginScreen({
         </section>
       </div>
       {busy && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-zinc-950/40 px-6 py-12 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 grid place-items-center bg-zinc-950/40 px-4 py-4 backdrop-blur-sm sm:px-6 sm:py-12">
           <section
             aria-label="Estado del inicio de sesión"
-            className="w-full max-w-sm rounded-2xl border border-white/70 bg-white/95 p-8 text-center shadow-2xl"
+            className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-white/70 bg-white/95 p-6 text-center shadow-2xl sm:max-h-[calc(100dvh-6rem)] sm:p-8"
           >
             <p className="mb-8 text-2xl font-bold tracking-tight">Exclusive</p>
             {phase === "navigation-timeout" ? (
