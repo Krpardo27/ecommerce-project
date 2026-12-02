@@ -12,12 +12,12 @@ export default function ProductImage({
   src,
   alt,
   sizes,
-  preload = false,
+  loading,
 }: {
   src: string;
   alt: string;
   sizes: string;
-  preload?: boolean;
+  loading?: "eager" | "lazy";
 }) {
   const [failed, setFailed] = useState("");
   if (!isLocalImage(src) || failed === src)
@@ -33,7 +33,7 @@ export default function ProductImage({
       alt={alt}
       fill
       sizes={sizes}
-      preload={preload}
+      loading={loading}
       className="object-contain p-4"
       onError={() => setFailed(src)}
     />

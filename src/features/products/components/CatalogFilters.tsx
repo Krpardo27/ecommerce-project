@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   useEffect,
+  useId,
   useRef,
   useState,
   useSyncExternalStore,
@@ -37,6 +38,7 @@ export default function CatalogFilters({
   categories?: Awaited<ReturnType<typeof getCategories>>;
 }) {
   const router = useRouter();
+  const idPrefix = useId();
   const query = useSearchParams().toString();
   const currentHref = query ? `${path}?${query}` : path;
   const enhanced = useSyncExternalStore(
@@ -104,27 +106,29 @@ export default function CatalogFilters({
   const fieldProps = (name: Field) =>
     ({
       name,
-      id: `catalog-${name}`,
+      id: `${idPrefix}-catalog-${name}`,
       "aria-invalid": issues[name] ? true : undefined,
-      "aria-describedby": issues[name] ? `error-${name}` : undefined,
+      "aria-describedby": issues[name]
+        ? `${idPrefix}-error-${name}`
+        : undefined,
     }) as const;
   const error = (name: Field) =>
     issues[name] && (
-      <p id={`error-${name}`} className="text-sm text-red-800">
+      <p id={`${idPrefix}-error-${name}`} className="text-sm text-red-800">
         {issues[name]}
       </p>
     );
   const field = (name: Field, label: string, control: ReactNode) => (
     <div key={name} className="grid min-w-0 content-start gap-1">
-      <label htmlFor={`catalog-${name}`}>{label}</label>
+      <label htmlFor={`${idPrefix}-catalog-${name}`}>{label}</label>
       {control}
       {error(name)}
     </div>
   );
   const formDescription =
     [
-      issues.pagina && "error-pagina",
-      !categories && issues.categoria && "error-categoria",
+      issues.pagina && `${idPrefix}-error-pagina`,
+      !categories && issues.categoria && `${idPrefix}-error-categoria`,
     ]
       .filter(Boolean)
       .join(" ") || undefined;

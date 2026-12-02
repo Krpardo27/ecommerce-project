@@ -27,7 +27,7 @@ function SearchField({
         aria-label="Buscar en todo el catálogo"
         maxLength={100}
         defaultValue={query}
-        placeholder="Buscar en todo el catálogo"
+        placeholder="Buscar"
         className="h-11 min-w-0 flex-1 bg-transparent pl-1 text-sm text-neutral-950 placeholder:text-neutral-600 focus:outline-none forced-colors:focus-visible:outline-auto"
       />
       <button

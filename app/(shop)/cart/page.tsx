@@ -6,8 +6,4 @@ export default function CartPage() {
       <CartView />
     </section>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/23-nov

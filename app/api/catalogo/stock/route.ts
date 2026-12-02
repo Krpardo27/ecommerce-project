@@ -1,20 +1,37 @@
 import { prisma } from "@/src/lib/prisma";
+import { readBoundedJson } from "@/src/lib/read-bounded-json";
 import {
   cartAvailabilityRequestSchema,
   cartAvailabilityResponseSchema,
 } from "@/src/features/cart/availability-schema";
 
-export async function POST(request: Request) {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch (error) {
-    if (error instanceof SyntaxError)
-      return Response.json({ error: "La solicitud no es válida." }, { status: 400 });
-    throw error;
-  }
+const maxRequestBytes = 16 * 1024;
 
-  const input = cartAvailabilityRequestSchema.safeParse(body);
+export async function POST(request: Request) {
+  const contentType = request.headers
+    .get("content-type")
+    ?.split(";", 1)[0]
+    .trim()
+    .toLowerCase();
+  if (contentType !== "application/json")
+    return Response.json(
+      { error: "El tipo de contenido no es válido." },
+      { status: 415 },
+    );
+
+  const body = await readBoundedJson(request, maxRequestBytes);
+  if (!body.ok)
+    return Response.json(
+      {
+        error:
+          body.reason === "too-large"
+            ? "La solicitud es demasiado grande."
+            : "La solicitud no es válida.",
+      },
+      { status: body.reason === "too-large" ? 413 : 400 },
+    );
+
+  const input = cartAvailabilityRequestSchema.safeParse(body.value);
   if (!input.success)
     return Response.json(
       { error: "La lista de productos no es válida." },

@@ -10,6 +10,39 @@ import { AuthEmailService } from "../emails/services/AuthEmailService";
 
 import { profileName } from "../features/auth/schemas/profile-name";
 
+const authBaseURL =
+  process.env.BETTER_AUTH_URL?.trim() ||
+  process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
+if (process.env.NODE_ENV === "production" && !authBaseURL) {
+  throw new Error("BETTER_AUTH_URL debe estar configurada en producción.");
+}
+
+function configuredOrigin(value: string) {
+  try {
+    const url = new URL(value);
+    if (
+      !["http:", "https:"].includes(url.protocol) ||
+      url.username ||
+      url.password
+    ) {
+      throw new Error();
+    }
+    return url.origin;
+  } catch {
+    throw new Error(
+      "Las URL de autenticación deben ser orígenes HTTP(S) válidos.",
+    );
+  }
+}
+
+const trustedOrigins = [
+  process.env.BETTER_AUTH_URL?.trim(),
+  process.env.NEXT_PUBLIC_SITE_URL?.trim(),
+]
+  .filter((origin): origin is string => Boolean(origin))
+  .map(configuredOrigin);
+
 const limitedFlows = new Set([
   "/sign-up/email",
   "/sign-in/email",
@@ -20,12 +53,26 @@ const limitedFlows = new Set([
 ]);
 
 export const auth = betterAuth({
-  logger: { disabled: true },
+  ...(authBaseURL ? { baseURL: authBaseURL } : {}),
+  ...(trustedOrigins.length
+    ? { trustedOrigins: [...new Set(trustedOrigins)] }
+    : {}),
+  logger: { disabled: process.env.NODE_ENV === "test", level: "warn" },
   advanced: { ipAddress: { ipAddressHeaders: ["x-real-ip"] } },
   session: { cookieCache: { enabled: false } },
   rateLimit: {
     enabled: true,
-    customRules: { "/reset-password": { window: 60, max: 5 } },
+    storage: "database",
+    window: 60,
+    max: 60,
+    customRules: {
+      "/sign-in/email": { window: 60, max: 5 },
+      "/sign-up/email": { window: 60, max: 3 },
+      "/request-password-reset": { window: 60, max: 3 },
+      "/send-verification-email": { window: 60, max: 3 },
+      "/reset-password": { window: 60, max: 5 },
+      "/change-password": { window: 60, max: 5 },
+    },
   },
   disabledPaths: ["/list-sessions"],
   hooks: {

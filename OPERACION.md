@@ -9,12 +9,14 @@ El Home sigue este orden: portada, beneficios, ofertas flash, categorías, banne
 ## Configuración
 
 - Facilitar `DATABASE_URL` mediante el gestor de secretos y restringir el acceso de red a PostgreSQL. Usar un secreto aleatorio estable y privado para `BETTER_AUTH_SECRET`, común a todas las réplicas. No versionar valores ni reutilizar secretos de pruebas.
-- Configurar `BETTER_AUTH_URL` y `NEXT_PUBLIC_SITE_URL` con el origen público HTTPS. La segunda variable es pública y debe estar disponible al compilar. `APP_NAME` es opcional.
+- Configurar `BETTER_AUTH_URL` y `NEXT_PUBLIC_SITE_URL` con el origen público HTTPS. La segunda variable es pública y debe estar disponible al compilar. `APP_NAME` es opcional. En producción, Better Auth rechaza la configuración si no tiene un origen explícito.
+- Better Auth guarda los límites de autenticación en PostgreSQL mediante la tabla `rateLimit`; aplicar las migraciones antes de desplegar. El proxy debe sobrescribir `X-Real-IP` y ser el único acceso al origen, porque los límites por IP dependen de esa cabecera. Usar además CDN/WAF para ataques volumétricos: el rate limiting de la aplicación no sustituye protección de red.
+- Las cabeceras de seguridad incluyen CSP en modo `Report-Only` y HSTS solo en producción. Revisar los avisos CSP en staging antes de cambiarlo a modo de bloqueo; servir producción únicamente por HTTPS.
 - Los correos de verificación y recuperación de Better Auth usan Resend si existe `RESEND_API_KEY` o `RESEND_FROM_EMAIL`. Configurar ambas en el servidor; usar un remitente de un dominio verificado en Resend. Un error de Resend no reintenta por SMTP. Para el transporte SMTP local, omitir ambas variables y configurar `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS` y `EMAIL_FROM`.
 - En desarrollo local, usar el origen exacto del navegador en `BETTER_AUTH_URL`. Sin dominio verificado, `RESEND_FROM_EMAIL="Atención al cliente de Exclusive <onboarding@resend.dev>"` solo permite enviar al correo asociado a la cuenta de Resend. Una dirección personal de Gmail puede ser destinataria, no remitente.
 - Probar ambos flujos en staging con un buzón controlado. `BETTER_AUTH_URL` debe coincidir con el origen de los enlaces de correo. El formulario de contacto no usa este servicio: `CONTACT_EMAIL` es su destino público.
 - Los formularios con credenciales deben servir HTML con `method="post"`, incluso antes de la hidratación. No registrar cuerpos de peticiones de autenticación ni parámetros de enlaces de recuperación.
-- El proxy debe sobrescribir `X-Real-IP` y ser el único punto de acceso al origen. Los flujos sensibles rechazan peticiones de producción sin una IP válida. Antes de usar varias réplicas, configurar almacenamiento compartido para el limitador.
+- Los flujos sensibles rechazan peticiones de producción sin una IP válida. No confiar en cabeceras de IP enviadas directamente por clientes ni exponer el origen saltándose el proxy.
 - Si se ejecutó la versión anterior, revisar retención y acceso a registros de servidor y telemetría de cliente con Ciberseguridad. No copiar contraseñas, tokens ni datos de entrega al informe.
 
 ## Datos y verificación

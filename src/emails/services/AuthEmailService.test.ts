@@ -24,6 +24,17 @@ test("verificación y recuperación usan Resend y no exponen errores del proveed
     assert.deepEqual([message.to].flat(), [data.email]);
     assert.ok(message.text.includes(data.url) && message.html.includes(data.url));
   }
-  fetchMock.mock.mockImplementation(async () => Response.json({ message: "detalle del proveedor" }, { status: 422 }));
+  const errorLog = t.mock.method(console, "error", () => {});
+  fetchMock.mock.mockImplementation(async () => Response.json({
+    name: "validation_error",
+    message: "detalle del proveedor",
+    statusCode: 422,
+  }, { status: 422 }));
   await assert.rejects(AuthEmailService.sendVerificationEmail(data), { message: "No se pudo enviar el email" });
+  assert.deepEqual(errorLog.mock.calls[0].arguments[1], {
+    provider: "Resend",
+    errorName: "validation_error",
+    statusCode: 422,
+  });
+  assert.equal(JSON.stringify(errorLog.mock.calls[0].arguments[1]).includes("detalle del proveedor"), false);
 });

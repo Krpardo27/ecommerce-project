@@ -1,5 +1,5 @@
-import { renderVerificationEmail } from "../templates/VerificationEmail";
-import { renderPasswordResetEmail } from "../templates/PasswordResetEmail";
+import { renderVerificationEmail } from "../templates/verification-email";
+import { renderPasswordResetEmail } from "../templates/password-reset-email";
 import {
   PasswordResetEmailData,
   VerificationEmailData,

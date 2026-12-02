@@ -4,6 +4,9 @@ import { redirect } from "next/navigation";
 import { auth } from "./auth";
 
 type UserRole = string | string[] | null | undefined;
+type AuthenticatedSession = NonNullable<
+  Awaited<ReturnType<typeof getServerSession>>
+>;
 
 export function hasRole(role: UserRole, expectedRole: string) {
   if (!role) return false;
@@ -27,12 +30,16 @@ export const getServerSession = cache(async () => {
   return session?.user.emailVerified && !session.user.banned ? session : null;
 });
 
-export function accountHome(
-  session: NonNullable<Awaited<ReturnType<typeof getServerSession>>>,
-) {
-  return !session.session.impersonatedBy && hasRole(session.user.role, "admin")
-    ? "/admin/dashboard"
-    : "/mi-cuenta/mis-datos";
+function isAdminSession(session: AuthenticatedSession) {
+  return !session.session.impersonatedBy && hasRole(session.user.role, "admin");
+}
+
+export function accountHome(session: AuthenticatedSession) {
+  return isAdminSession(session) ? "/admin/dashboard" : "/mi-cuenta/mis-datos";
+}
+
+export function authenticatedHome(session: AuthenticatedSession) {
+  return isAdminSession(session) ? "/admin/dashboard" : "/";
 }
 
 export async function requireAuth() {
