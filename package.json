@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "db:migrate:deploy": "prisma migrate deploy",
     "test": "tsx --test src/features/admin/catalog-table.test.ts src/features/admin/categories/*.test.ts src/features/admin/dashboard/period.test.ts src/features/admin/pages/*.test.ts src/features/admin/products/*.test.ts src/features/admin/products/actions/*.test.ts app/api/catalogo/stock/route.test.ts prisma/catalog.test.ts src/features/products/catalog-filters.test.ts src/features/auth/services/*.test.ts src/features/contact/draft.test.ts src/features/favoritos/*.test.ts src/features/checkout/*.test.ts src/emails/templates/*.test.ts src/emails/services/*.test.ts src/lib/read-bounded-json.test.ts src/shared/components/forms/Form.test.tsx"
   },
   "dependencies": {
