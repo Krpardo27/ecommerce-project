@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-import { isValidRUT } from "@/src/utils/formatRUT";
-=======
->>>>>>> origin/23-nov
 import z from "zod";
 
 export const BaseAuthSchema = z.object({
@@ -51,65 +47,6 @@ export const SignInSchema = BaseAuthSchema.pick({
     .min(1, { message: "La contraseña no puede ir vacía" }),
 });
 
-<<<<<<< HEAD
-export const CheckoutSchema = z.object({
-  email: z.email({ message: "Email inválido" }),
-  phone: z
-    .string()
-    .trim()
-    .min(8, { message: "Teléfono inválido" })
-    .regex(/^\+?56?\s?9\d{8}$/, {
-      message: "Formato inválido (Ej: +56 9 12345678)",
-    }),
-
-  receiverName: z.string().min(2, "Nombre requerido"),
-  receiverLastName: z.string().min(2, "Apellido requerido"),
-  rut: z
-    .string()
-    .min(8, "RUT inválido")
-    .regex(/^\d{7,8}-[0-9kK]$/, "Formato inválido")
-    .refine((value) => isValidRUT(value), {
-      message: "RUT inválido",
-    }),
-
-  region: z.string().min(1, "Selecciona una región"),
-  commune: z.string().min(1, "Selecciona una comuna"),
-
-  street: z.string().min(3, "Calle requerida"),
-  number: z.string().min(1, "Número requerido"),
-
-  apartment: z.string().optional(),
-  notes: z.string().optional(),
-});
-
-export const OrderSchema = z.object({
-  email: z.string(),
-  phone: z.string(),
-
-  receiverName: z.string(),
-  receiverLastName: z.string(),
-  rut: z.string(),
-
-  region: z.string(),
-  commune: z.string(),
-  street: z.string(),
-  number: z.string(),
-  apartment: z.string().optional(),
-
-  items: z.array(
-    z.object({
-      productId: z.number(),
-      quantity: z.number().min(1),
-    }),
-  ),
-
-  subtotal: z.number(),
-  total: z.number(),
-
-  status: z.enum(["pending", "paid", "cancelled"]).default("pending"),
-});
-=======
->>>>>>> origin/23-nov
 export const ForgotPasswordSchema = BaseAuthSchema.pick({
   email: true,
 });
@@ -140,8 +77,3 @@ export type SignInInput = z.infer<typeof SignInSchema>;
 export type ForgotPasswordInput = z.infer<typeof ForgotPasswordSchema>;
 export type SetPasswordInput = z.infer<typeof SetPasswordSchema>;
 export type ChangePasswordInput = z.infer<typeof ChangePasswordSchema>;
-<<<<<<< HEAD
-export type CheckoutInput = z.infer<typeof CheckoutSchema>;
-export type OrderSchema = z.infer<typeof OrderSchema>;
-=======
->>>>>>> origin/23-nov

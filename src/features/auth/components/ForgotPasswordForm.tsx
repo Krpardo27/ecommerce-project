@@ -7,26 +7,16 @@ import {
   ForgotPasswordSchema,
 } from "../schemas/authSchema";
 import FormErrors from "@/src/shared/components/forms/FormErrors";
-<<<<<<< HEAD
-import { forgotPasswordAction } from "../actions/auth-actions";
-=======
->>>>>>> origin/23-nov
 import {
   Form,
   FormInput,
   FormLabel,
   FormSubmit,
 } from "@/src/shared/components/forms";
-<<<<<<< HEAD
-import { toast } from "react-toastify";
-import Link from "next/link";
-import { FiLogIn, FiUserPlus } from "react-icons/fi";
-=======
 import { toast } from "sonner";
 import Link from "next/link";
 import { FiLogIn, FiUserPlus } from "react-icons/fi";
 import { requestReset } from "../services/auth-requests";
->>>>>>> origin/23-nov
 
 export default function ForgotPasswordForm() {
   const {
@@ -39,11 +29,7 @@ export default function ForgotPasswordForm() {
   });
 
   const onSubmit = async (data: ForgotPasswordInput) => {
-<<<<<<< HEAD
-    const { error, success } = await forgotPasswordAction(data);
-=======
     const { error, success } = await requestReset(data);
->>>>>>> origin/23-nov
 
     if (error) {
       toast.error(error);
@@ -65,35 +51,35 @@ export default function ForgotPasswordForm() {
       {errors.email && <FormErrors>{errors.email.message}</FormErrors>}
       <FormSubmit value="Enviar instrucciones" />
 
-        <nav className="mt-6 flex justify-between items-center">
-          <Link
-            href="/auth/login"
-            className="
+      <nav className="mt-6 flex justify-between items-center">
+        <Link
+          href="/auth/login"
+          className="
               flex items-center justify-center gap-2
               w-full rounded-lg border border-zinc-200
               py-3 text-sm font-medium text-zinc-800
               bg-white hover:bg-zinc-50
               transition
             "
-          >
-            <FiLogIn size={16} />
-            <span>Volver a iniciar sesión</span>
-          </Link>
+        >
+          <FiLogIn size={16} />
+          <span>Volver a iniciar sesión</span>
+        </Link>
 
-          <Link
-            href="/auth/create-account"
-            className="
+        <Link
+          href="/auth/create-account"
+          className="
               flex items-center justify-center gap-2
               w-full rounded-lg
               py-2 text-sm text-zinc-500
               hover:text-zinc-800
               transition
             "
-          >
-            <FiUserPlus size={15} />
-            <span>¿No tienes cuenta? Crear cuenta</span>
-          </Link>
-        </nav>
+        >
+          <FiUserPlus size={15} />
+          <span>¿No tienes cuenta? Crear cuenta</span>
+        </Link>
+      </nav>
     </Form>
   );
 }

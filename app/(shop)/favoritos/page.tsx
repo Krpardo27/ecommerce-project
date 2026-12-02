@@ -1,11 +1,3 @@
-<<<<<<< HEAD
-import React from 'react'
-
-export default function FavoritesPage() {
-  return (
-    <div>FavoritesPage</div>
-  )
-=======
 "use client";
 
 import Link from "next/link";
@@ -201,5 +193,4 @@ export default function FavoritesPage() {
       </div>
     </section>
   );
->>>>>>> origin/23-nov
 }

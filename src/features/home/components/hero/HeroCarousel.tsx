@@ -3,13 +3,9 @@
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useId, useState } from "react";
 import Link from "next/link";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import type { Product } from "@/src/generated/prisma/client";
 import ProductImage from "@/src/features/products/components/ProductImage";
 import ProductPrice from "@/src/features/products/components/ProductPrice";
-
-const arrow =
-  "grid size-11 place-items-center rounded-full bg-white text-neutral-950 enabled:hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:bg-white/20 disabled:text-white/60";
 
 export default function HeroCarousel({
   products: slides,
@@ -83,7 +79,7 @@ export default function HeroCarousel({
                   src={slide.image}
                   alt={slide.name}
                   sizes="(max-width: 640px) 90vw, 400px"
-                  preload={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
                 />
               </div>
             </div>
@@ -104,26 +100,6 @@ export default function HeroCarousel({
                 className={`size-6 rounded-full border-[7px] border-transparent bg-clip-padding focus-visible:outline-2 focus-visible:outline-white ${index === selectedIndex ? "scale-110 bg-white" : "bg-white/50 hover:bg-white"}`}
               />
             ))}
-          </div>
-          <div className="absolute bottom-2 right-3 z-20 flex gap-2">
-            <button
-              type="button"
-              aria-label="Producto anterior"
-              aria-controls={id}
-              onClick={() => emblaApi?.scrollPrev()}
-              className={arrow}
-            >
-              <FaChevronLeft aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Producto siguiente"
-              aria-controls={id}
-              onClick={() => emblaApi?.scrollNext()}
-              className={arrow}
-            >
-              <FaChevronRight aria-hidden="true" />
-            </button>
           </div>
         </>
       )}

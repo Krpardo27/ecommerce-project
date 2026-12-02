@@ -22,36 +22,15 @@ export async function promoteUserToAdminAction(input: PromoteToAdminInput) {
     };
   }
 
-<<<<<<< HEAD
-  const user = await prisma.user.findUnique({
-    where: { email: parsed.data.email },
-    select: { id: true, role: true },
-  });
-
-  if (!user) {
-    return {
-      error: "No existe un usuario con ese email",
-      success: "",
-    };
-  }
-
-  if (user.role === "admin") {
-    return {
-      error: "",
-      success: "El usuario ya tiene rol admin",
-    };
-  }
-
-  await prisma.user.update({
-    where: { id: user.id },
-    data: { role: "admin" },
-  });
-
-=======
   try {
-    await prisma.$transaction(async tx => {
+    await prisma.$transaction(async (tx) => {
       const target = await tx.user.update({
-        where: { email: parsed.data.email, emailVerified: true, role: "user", NOT: { banned: true } },
+        where: {
+          email: parsed.data.email,
+          emailVerified: true,
+          role: "user",
+          NOT: { banned: true },
+        },
         data: { role: "admin" },
         select: { id: true },
       });
@@ -61,7 +40,6 @@ export async function promoteUserToAdminAction(input: PromoteToAdminInput) {
     return { error: "No se pudo asignar el rol.", success: "" };
   }
 
->>>>>>> origin/23-nov
   return {
     error: "",
     success: "Rol admin asignado correctamente",

@@ -7,10 +7,10 @@ import ProductPrice from "./ProductPrice";
 
 export default function CatalogCard({
   product,
-  preload = false,
+  loading,
 }: {
   product: CatalogProduct;
-  preload?: boolean;
+  loading?: "eager" | "lazy";
 }) {
   const description = product.description.trim();
   return (
@@ -21,7 +21,7 @@ export default function CatalogCard({
       >
         <span className="relative block aspect-4/3 bg-neutral-100">
           <ProductImage
-            preload={preload}
+            loading={loading}
             src={product.image}
             alt=""
             sizes="(max-width: 639px) 95vw, (max-width: 1023px) 48vw, 300px"

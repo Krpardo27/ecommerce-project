@@ -1,11 +1,3 @@
-<<<<<<< HEAD
-import React from 'react'
-
-export default function ProductPageDetail() {
-  return (
-    <div>ProductPageDetail</div>
-  )
-=======
 import { cache } from "react";
 import { siteOrigin } from "@/src/utils/metadata";
 import type { Metadata } from "next";
@@ -90,7 +82,7 @@ export default async function ProductPageDetail({ params }: Props) {
       <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="relative aspect-square bg-neutral-100">
           <ProductImage
-            preload
+            loading="eager"
             src={p.image}
             alt={p.name}
             sizes="(max-width: 767px) 95vw, 550px"
@@ -113,5 +105,4 @@ export default async function ProductPageDetail({ params }: Props) {
       </div>
     </article>
   );
->>>>>>> origin/23-nov
 }

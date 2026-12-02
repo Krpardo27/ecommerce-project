@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiSliders, FiX } from "react-icons/fi";
+import { FiChevronDown, FiSliders, FiX } from "react-icons/fi";
 import { BreadcrumbTrail } from "@/src/shared/components/ui/Breadcrumbs";
 import { formatPriceCLP } from "@/src/utils/formatPrice";
 import { notFound, redirect } from "next/navigation";
@@ -80,7 +80,7 @@ export default async function Catalog({
     ? categories.filter((c) => c.parentId === selected?.id)
     : [];
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10">
+    <section className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
       {scoped && selected && (
         <BreadcrumbTrail
           current={selected.name}
@@ -114,22 +114,43 @@ export default async function Catalog({
       )}
       <div className="grid items-start gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] xl:gap-10">
         <aside
-          aria-labelledby="catalog-filter-title"
+          aria-label="Filtros del catálogo"
           className="min-w-0 border-b border-neutral-200 pb-5 lg:border-r lg:border-b-0 lg:pr-5"
         >
-          <h2
-            id="catalog-filter-title"
-            className="mb-4 flex items-center gap-2 border-t border-neutral-200 pt-4 font-semibold"
-          >
-            <FiSliders aria-hidden="true" className="text-[#ad3030]" /> Filtros
-          </h2>
-          <CatalogFilters
-            key={path}
-            path={path}
-            values={f}
-            issues={issues}
-            categories={scoped ? undefined : categories}
-          />
+          <details className="group lg:hidden">
+            <summary className="flex min-h-12 list-none cursor-pointer items-center justify-between border-t border-neutral-200 pt-4 font-semibold focus-visible:outline-2 focus-visible:outline-[#ad3030] [&::-webkit-details-marker]:hidden">
+              <span className="flex items-center gap-2">
+                <FiSliders aria-hidden="true" className="text-[#ad3030]" />
+                Filtros
+              </span>
+              <FiChevronDown
+                aria-hidden="true"
+                className="size-4 transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <div className="pt-4">
+              <CatalogFilters
+                key={`${path}-mobile`}
+                path={path}
+                values={f}
+                issues={issues}
+                categories={scoped ? undefined : categories}
+              />
+            </div>
+          </details>
+          <div className="hidden lg:block">
+            <h2 className="mb-4 flex items-center gap-2 border-t border-neutral-200 pt-4 font-semibold">
+              <FiSliders aria-hidden="true" className="text-[#ad3030]" />
+              Filtros
+            </h2>
+            <CatalogFilters
+              key={`${path}-desktop`}
+              path={path}
+              values={f}
+              issues={issues}
+              categories={scoped ? undefined : categories}
+            />
+          </div>
         </aside>
         <div className="min-w-0">
           <h2 className="sr-only">Resultados</h2>
@@ -158,7 +179,11 @@ export default async function Catalog({
           ) : page.products.length ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {page.products.map((p, index) => (
-                <CatalogCard key={p.id} product={p} preload={index === 0} />
+                <CatalogCard
+                  key={p.id}
+                  product={p}
+                  loading={index === 0 ? "eager" : undefined}
+                />
               ))}
             </div>
           ) : (
