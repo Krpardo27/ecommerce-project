@@ -13,7 +13,10 @@ test("las dos plantillas preservan el enlace del proveedor y escapan los valores
   });
   const data = { name: "María & O'Neil", email: "cliente@example.org", url: "https://tienda.example/confirmar?a=1&b=2" };
   for (const render of [renderPasswordResetEmail, renderVerificationEmail]) {
-    const { html, text } = render(data);
+    const { subject, html, text } = render(data);
+    assert.match(subject, / · PC Gamers Chile$/);
+    assert.ok(html.includes("Atención al cliente de PC Gamers Chile"));
+    assert.ok(text.includes("Atención al cliente de PC Gamers Chile"));
     assert.ok(html.includes("María &amp; O&#39;Neil"));
     assert.ok(html.includes('href="https://tienda.example/confirmar?a=1&amp;b=2"'));
     assert.ok(text.split("\n").includes(data.url));

@@ -7,6 +7,7 @@ import InlineSpinner from "./InlineSpinner";
 import { FiLogOut } from "react-icons/fi";
 import { toast } from "sonner";
 import { logOut } from "@/src/features/auth/services/auth-requests";
+import { storeName } from "@/src/shared/brand";
 
 export default function LogoutButton({
   compact = false,
@@ -89,7 +90,7 @@ export default function LogoutButton({
           >
             <div className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-white/70 bg-white/95 p-6 text-center shadow-2xl sm:max-h-[calc(100dvh-6rem)] sm:p-8">
               <p className="mb-8 text-2xl font-bold tracking-tight">
-                Exclusive
+                {storeName}
               </p>
               <ImSpinner8
                 aria-hidden="true"

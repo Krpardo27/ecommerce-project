@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Product } from "@/src/generated/prisma/client";
+import { storeName } from "@/src/shared/brand";
 import Categories, { type RootCategory } from "./Categories";
 import HeroCarousel from "./HeroCarousel";
 
@@ -17,7 +18,7 @@ export default function Hero({
     >
       <header className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-neutral-300 pb-3">
         <h1 id="hero-title" className="text-2xl font-semibold tracking-tight">
-          Catálogo Exclusive
+          Catálogo {storeName}
         </h1>
         <Link
           href="/productos"

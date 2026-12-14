@@ -1,5 +1,7 @@
+import { storeName } from "@/src/shared/brand";
+
 export function generatePageTitle(title: string) {
-  return `${title} · ${process.env.APP_NAME || "Exclusive"}`;
+  return `${title} · ${process.env.APP_NAME || storeName}`;
 }
 
 export function siteOrigin(): URL | undefined {

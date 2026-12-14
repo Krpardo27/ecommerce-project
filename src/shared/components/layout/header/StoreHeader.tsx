@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { storeName } from "@/src/shared/brand";
 import MobileNavMenu from "../../ui/MobileNavMenu";
 import { Actions } from "./Actions";
 import { SearchBar } from "./SearchBar";
@@ -10,10 +12,18 @@ export default function StoreHeader({ user }: Parameters<typeof Actions>[0]) {
       <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-y-1 px-4 py-3 sm:px-6 lg:min-h-20 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-x-10">
         <Link
           href="/"
-          aria-label="Exclusive, inicio"
-          className="inline-flex min-h-11 items-center justify-self-start text-xl font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2"
+          aria-label={`${storeName}, inicio`}
+          className="inline-flex min-h-11 items-center justify-self-start focus-visible:outline-2 focus-visible:outline-offset-2"
         >
-          Exclusive
+          <Image
+            src="/images/logo.png"
+            alt=""
+            width={144}
+            height={96}
+            sizes="(min-width: 1024px) 144px, 120px"
+            loading="eager"
+            className="h-auto w-30 lg:w-36"
+          />
         </Link>
         <MobileNavMenu label="Menú de la tienda">
           <Navbar dropdown />

@@ -8,11 +8,11 @@ import Benefits from "@/src/features/home/components/benefits/Benefits";
 import PromoBanner from "@/src/features/home/components/promo/PromoBanner";
 import NewArrivals from "@/src/features/home/components/newarrivals/NewArrivals";
 import TopDiscounts from "@/src/features/home/components/discounts/TopDiscounts";
+import { storeName } from "@/src/shared/brand";
 
 export const metadata = {
-  title: "Exclusive · Tienda",
-  description:
-    "Explora el catálogo de Exclusive por categoría y descubre los productos en oferta.",
+  title: `${storeName} · Tienda de componentes gamer`,
+  description: `Explora el catálogo de ${storeName} y descubre tecnología, componentes para PC gamer y ofertas en pesos chilenos.`,
 };
 
 export default async function HomePage() {

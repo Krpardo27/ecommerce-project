@@ -1,3 +1,4 @@
+import { storeName } from "@/src/shared/brand";
 import { emailConfig } from "../config/config";
 import { authLink, escapeHtml } from "./safe-content";
 
@@ -11,7 +12,8 @@ export function renderAuthEmail(
   const href = escapeHtml(link);
   const greeting = data.name.trim() ? `Hola, ${data.name.trim()}:` : "Hola:";
   const expiry = `Este enlace caduca en ${emailConfig.tokenExpiration}.`;
-  const subject = `${copy.title} · Exclusive`;
+  const subject = `${copy.title} · ${storeName}`;
+  const signature = `Atención al cliente de ${storeName}`;
   const text = [
     subject,
     greeting,
@@ -19,7 +21,7 @@ export function renderAuthEmail(
     `${copy.action}:\n${link}`,
     expiry,
     copy.note,
-    "Atención al cliente de Exclusive",
+    signature,
   ].join("\n\n");
   const html = `<!doctype html>
 <html lang="es">
@@ -30,7 +32,7 @@ export function renderAuthEmail(
     <tr><td align="center" style="padding:24px 12px;">
       <!--[if mso]><table role="presentation" width="560" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;table-layout:fixed;background-color:#ffffff;border:1px solid #dededb;border-radius:12px;">
-        <tr><td style="padding:20px 24px;background-color:#18181b;border-bottom:4px solid #ad3030;border-radius:12px 12px 0 0;color:#ffffff;font-size:24px;font-weight:bold;">Exclusive</td></tr>
+        <tr><td style="padding:20px 24px;background-color:#18181b;border-bottom:4px solid #ad3030;border-radius:12px 12px 0 0;color:#ffffff;font-size:24px;font-weight:bold;">${storeName}</td></tr>
         <tr><td style="padding:28px 24px;">
           <p style="margin:0 0 10px;color:#933030;font-size:13px;font-weight:bold;">Mi cuenta</p>
           <h1 style="margin:0 0 24px;font-size:26px;line-height:1.2;">${copy.title}</h1>
@@ -44,7 +46,7 @@ export function renderAuthEmail(
           <p style="margin:0;font-size:13px;line-height:1.5;color:#52525b;word-break:break-all;overflow-wrap:anywhere;">${href}</p>
         </td></tr>
         <tr><td style="padding:18px 24px;background-color:#fafafa;border-top:1px solid #dededb;color:#52525b;font-size:13px;line-height:1.5;">
-          ${copy.note}<br><strong>Atención al cliente de Exclusive</strong>
+          ${copy.note}<br><strong>${signature}</strong>
         </td></tr>
       </table>
       <!--[if mso]></td></tr></table><![endif]-->

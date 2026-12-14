@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import { storeName } from "@/src/shared/brand";
 import LoginScreen from "@/src/features/auth/components/LoginScreen";
 import Heading from "@/src/shared/components/ui/typography/Heading";
 import { generatePageTitle } from "@/src/utils/metadata";
@@ -48,7 +49,7 @@ export default async function LoginPage({
             </p>
           ) : (
             <p className="text-sm text-zinc-500">
-              Accede a tu cuenta de Exclusive.
+              Accede a tu cuenta de {storeName}.
             </p>
           )}
         </div>
