@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { storeName } from "@/src/shared/brand";
 import LogoutButton from "../ui/LogoutButton";
 import UserSidebar from "./UserSidebar";
 
@@ -20,7 +21,7 @@ export default function UserPanel({
       <header className="bg-zinc-950 text-white">
         <div className="container mx-auto flex min-h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
           <Link href="/" className="text-xl font-bold tracking-tight">
-            Exclusive
+            {storeName}
           </Link>
           <span className="border-l border-zinc-600 pl-3 text-sm font-semibold">
             Mi cuenta
@@ -41,7 +42,7 @@ export default function UserPanel({
         </main>
       </div>
       <footer className="bg-zinc-950 px-4 py-4 text-center text-xs text-zinc-300">
-        Exclusive · Área de cliente
+        {storeName} · Área de cliente
       </footer>
     </div>
   );

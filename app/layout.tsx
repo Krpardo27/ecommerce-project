@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Toaster } from "sonner";
 import "sweetalert2/dist/sweetalert2.min.css";
+import { storeName } from "@/src/shared/brand";
 import { siteOrigin } from "@/src/utils/metadata";
 import "./globals.css";
 
@@ -29,9 +30,8 @@ const lato = localFont({
 
 export const metadata: Metadata = {
   metadataBase: siteOrigin(),
-  title: "Exclusive · Tienda en Chile",
-  description:
-    "Consulta categorías, productos y precios en pesos chilenos en Exclusive.",
+  title: `${storeName} · Componentes para PC gamer`,
+  description: `Explora el catálogo de ${storeName} y compara precios de tecnología y componentes para PC gamer en pesos chilenos.`,
 };
 
 export default function RootLayout({

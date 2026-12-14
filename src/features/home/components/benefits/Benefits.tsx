@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import { FiHeadphones, FiTag, FiTruck, FiUserCheck } from "react-icons/fi";
+import { storeName } from "@/src/shared/brand";
 
 const benefits: {
   icon: IconType;
@@ -34,7 +35,7 @@ const benefits: {
 export default function Benefits() {
   return (
     <section
-      aria-label="Beneficios de comprar en Exclusive"
+      aria-label={`Beneficios de comprar en ${storeName}`}
       className="mx-auto w-full max-w-7xl py-2"
     >
       <ul className="grid border-y border-neutral-200 sm:grid-cols-2 lg:grid-cols-4">

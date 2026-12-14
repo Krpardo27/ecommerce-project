@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { storeName } from "@/src/shared/brand";
 import { periods, type Period } from "../period";
 
 export default function DashboardHeader({
@@ -12,7 +13,7 @@ export default function DashboardHeader({
     <header className="flex flex-wrap items-end justify-between gap-5">
       <div>
         <p className="mb-1 text-xs font-bold tracking-widest text-red-800 uppercase">
-          Escritorio · Exclusive
+          Escritorio · {storeName}
         </p>
         <h1 className="break-words text-3xl">Hola, {name}</h1>
         <p className="mt-1 text-zinc-600">

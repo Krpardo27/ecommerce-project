@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { ImSpinner8 } from "react-icons/im";
+import { storeName } from "@/src/shared/brand";
 import { accountPath, useLoginFlow } from "../hooks/use-login-flow";
 import LoginForm from "./LoginForm";
 
@@ -32,7 +33,7 @@ export default function LoginScreen({
             aria-label="Estado del inicio de sesión"
             className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-white/70 bg-white/95 p-6 text-center shadow-2xl sm:max-h-[calc(100dvh-6rem)] sm:p-8"
           >
-            <p className="mb-8 text-2xl font-bold tracking-tight">Exclusive</p>
+            <p className="mb-8 text-2xl font-bold tracking-tight">{storeName}</p>
             {phase === "navigation-timeout" ? (
               <>
                 <p role="alert">La página está tardando en abrirse.</p>

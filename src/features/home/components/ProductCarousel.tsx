@@ -55,7 +55,7 @@ export default function ProductCarousel({
       className="mx-auto w-full min-w-0 max-w-7xl space-y-5 py-6"
     >
       <SectionHeading id={`${id}-title`} label={label} title={title}>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 justify-between w-full py-4">
           {href && (
             <Link
               href={href}

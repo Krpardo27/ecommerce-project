@@ -4,6 +4,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useId, useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/src/generated/prisma/client";
+import { storeName } from "@/src/shared/brand";
 import ProductImage from "@/src/features/products/components/ProductImage";
 import ProductPrice from "@/src/features/products/components/ProductPrice";
 
@@ -53,7 +54,7 @@ export default function HeroCarousel({
             >
               <div>
                 <p className="mb-3 text-xs uppercase tracking-widest text-neutral-300">
-                  Selección Exclusive
+                  Selección {storeName}
                 </p>
                 <h3 className="text-2xl font-bold leading-tight md:text-4xl">
                   {slide.name}

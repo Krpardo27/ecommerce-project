@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { storeName } from "@/src/shared/brand";
 
 export default function OurStory() {
   return (
@@ -18,8 +19,8 @@ export default function OurStory() {
           Quiénes somos
         </h1>
         <p className="mt-5 max-w-prose leading-relaxed text-neutral-700">
-          Exclusive reúne tecnología, moda y artículos para el hogar en un mismo
-          catálogo. Puedes comparar precios en pesos chilenos y guardar tus
+          En {storeName} puedes explorar tecnología y componentes para armar o
+          actualizar tu PC gamer. Compara precios en pesos chilenos y guarda tus
           favoritos para volver a ellos cuando quieras.
         </p>
         <Link

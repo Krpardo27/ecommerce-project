@@ -1,10 +1,12 @@
-# Exclusive: comprobaciones antes de desplegar
+# PC Gamers Chile: comprobaciones antes de desplegar
 
 El checkout registra pedidos pendientes en PostgreSQL y descuenta las unidades disponibles al confirmar el registro. No procesa pagos ni confirma una entrega. Los favoritos guardan sus identificadores en el navegador y se actualizan entre pestañas del mismo sitio. La página consulta esos identificadores en el catálogo público para mostrar los datos vigentes, sin vincular la lista a la cuenta. Si un producto ya no existe, se puede quitar de la lista. Contacto prepara un borrador en la aplicación de correo del visitante.
 
 En el catálogo, categoría, orden y ofertas se aplican de inmediato. Al abrir o seleccionar una categoría, la tienda vuelve al inicio de la página; ajustar los demás filtros no fuerza ese salto. El texto y los precios se aplican tras una pausa o al pulsar Enter; un rango inválido no reemplaza los resultados válidos. Los filtros activos aparecen sobre los resultados y se pueden quitar por separado. El buscador del encabezado inicia una búsqueda en todo el catálogo al enviar.
 
 El Home sigue este orden: portada, beneficios, ofertas flash, categorías, banner de la mayor oferta, novedades (últimos 8 productos) y mejores descuentos. El porcentaje se calcula con el precio y el precio de oferta vigentes. Los beneficios reflejan solo lo que la tienda hace hoy (despacho gratuito, precios en CLP, compra como invitado); no prometen pago en línea, devoluciones ni stock.
+
+En la portada, las categorías principales se despliegan bajo demanda en móviles y tablets; en escritorio se mantienen visibles al lado del carrusel.
 
 ## Configuración
 
@@ -14,7 +16,7 @@ El Home sigue este orden: portada, beneficios, ofertas flash, categorías, banne
 - Aplicar migraciones en el entorno de destino con `npm run db:migrate:deploy` antes de servir la nueva versión. Este comando no genera migraciones ni debe sustituirse por `prisma migrate dev` o `prisma migrate reset` en producción.
 - Las cabeceras de seguridad incluyen CSP en modo `Report-Only` y HSTS solo en producción. Revisar los avisos CSP en staging antes de cambiarlo a modo de bloqueo; servir producción únicamente por HTTPS.
 - Los correos de verificación y recuperación de Better Auth usan Resend si existe `RESEND_API_KEY` o `RESEND_FROM_EMAIL`. Configurar ambas en el servidor; usar un remitente de un dominio verificado en Resend. Un error de Resend no reintenta por SMTP. Para el transporte SMTP local, omitir ambas variables y configurar `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS` y `EMAIL_FROM`.
-- En desarrollo local, usar el origen exacto del navegador en `BETTER_AUTH_URL`. Sin dominio verificado, `RESEND_FROM_EMAIL="Atención al cliente de Exclusive <onboarding@resend.dev>"` solo permite enviar al correo asociado a la cuenta de Resend. Una dirección personal de Gmail puede ser destinataria, no remitente.
+- En desarrollo local, usar el origen exacto del navegador en `BETTER_AUTH_URL`. Sin dominio verificado, `RESEND_FROM_EMAIL="PC Gamers Chile <onboarding@resend.dev>"` solo permite enviar al correo asociado a la cuenta de Resend. Una dirección personal de Gmail puede ser destinataria, no remitente.
 - Probar ambos flujos en staging con un buzón controlado. `BETTER_AUTH_URL` debe coincidir con el origen de los enlaces de correo. El formulario de contacto no usa este servicio: `CONTACT_EMAIL` es su destino público.
 - Los formularios con credenciales deben servir HTML con `method="post"`, incluso antes de la hidratación. No registrar cuerpos de peticiones de autenticación ni parámetros de enlaces de recuperación.
 - Los flujos sensibles rechazan peticiones de producción sin una IP válida. No confiar en cabeceras de IP enviadas directamente por clientes ni exponer el origen saltándose el proxy.

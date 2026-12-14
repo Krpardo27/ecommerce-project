@@ -42,7 +42,9 @@ export async function POST(request: Request) {
     where: { id: { in: input.data.productIds } },
     select: { id: true, stock: true },
   });
-  const stockById = new Map(products.map((product) => [product.id, product.stock]));
+  const stockById = new Map(
+    products.map((product) => [product.id, product.stock]),
+  );
   const response = cartAvailabilityResponseSchema.parse({
     stocks: input.data.productIds.map((productId) => ({
       productId,

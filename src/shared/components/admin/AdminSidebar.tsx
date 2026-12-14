@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { storeName } from "@/src/shared/brand";
 import {
   FiArrowUpRight,
   FiGrid,
@@ -85,10 +86,10 @@ export default function AdminSidebar({
         <div className="flex flex-wrap items-center gap-x-3 lg:border-b lg:border-zinc-200 lg:bg-white lg:px-5 lg:py-3">
           <Link
             href="/admin/dashboard"
-            aria-label="Exclusive, escritorio"
+            aria-label={`${storeName}, escritorio`}
             className="inline-flex min-h-11 items-center text-xl font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-            Exclusive
+            {storeName}
           </Link>
           <span className="border-l border-zinc-200 pl-3 text-xs font-medium text-zinc-600">
             Panel de tienda
