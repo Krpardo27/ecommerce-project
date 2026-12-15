@@ -10,3 +10,9 @@ export function orderStatus(status: string) {
       return "Sin confirmar";
   }
 }
+
+const date = new Intl.DateTimeFormat("es-CL", { dateStyle: "long", timeZone: "America/Santiago" });
+
+export function formatOrderDate(value: Date) {
+  return date.format(value);
+}

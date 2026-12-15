@@ -159,7 +159,10 @@ export default function PageEditor({
                 />
               </label>
               <label className="block space-y-1 text-sm font-semibold">
-                <span>Descripción SEO <span className="font-normal text-zinc-600">(opcional)</span></span>
+                <span>
+                  Descripción SEO{" "}
+                  <span className="font-normal text-zinc-600">(opcional)</span>
+                </span>
                 <textarea
                   name="description"
                   value={description}
@@ -169,11 +172,23 @@ export default function PageEditor({
                   maxLength={maxPageDescription}
                   className={`${catalogInput} resize-y`}
                   {...invalid("description")}
-                  aria-describedby={[descriptionHintId, invalid("description")["aria-describedby"]].filter(Boolean).join(" ")}
+                  aria-describedby={[
+                    descriptionHintId,
+                    invalid("description")["aria-describedby"],
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                 />
-                <span id={descriptionHintId} className="flex flex-wrap justify-between gap-1 text-xs font-normal text-zinc-600">
-                  <span>Si se deja vacía, se usa el primer bloque de texto.</span>
-                  <span>{description.length}/{maxPageDescription}</span>
+                <span
+                  id={descriptionHintId}
+                  className="flex flex-wrap justify-between gap-1 text-xs font-normal text-zinc-600"
+                >
+                  <span>
+                    Si se deja vacía, se usa el primer bloque de texto.
+                  </span>
+                  <span>
+                    {description.length}/{maxPageDescription}
+                  </span>
                 </span>
               </label>
               {page ? (

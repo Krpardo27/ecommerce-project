@@ -22,7 +22,7 @@ export default function ForgotPasswordForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(ForgotPasswordSchema),
     mode: "all",
@@ -41,15 +41,22 @@ export default function ForgotPasswordForm() {
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
-      <FormLabel>Email:</FormLabel>
+      <FormLabel htmlFor="email">Email:</FormLabel>
       <FormInput
         type="email"
         id="email"
         placeholder="Ingresa tu email"
         {...register("email")}
+        aria-invalid={Boolean(errors.email)}
+        aria-describedby={errors.email ? "email-error" : undefined}
       />
-      {errors.email && <FormErrors>{errors.email.message}</FormErrors>}
-      <FormSubmit value="Enviar instrucciones" />
+      {errors.email && (
+        <FormErrors id="email-error">{errors.email.message}</FormErrors>
+      )}
+      <FormSubmit
+        disabled={isSubmitting}
+        value={isSubmitting ? "Enviando…" : "Enviar instrucciones"}
+      />
 
       <nav className="mt-6 flex justify-between items-center">
         <Link

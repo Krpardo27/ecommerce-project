@@ -25,6 +25,9 @@ import {
 const productSelect = {
   id: true,
   name: true,
+  sku: true,
+  isActive: true,
+  createdAt: true,
   image: true,
   price: true,
   discountPrice: true,
@@ -84,8 +87,15 @@ async function loadPage<T>(
 export async function loadProductFilterFields(
   offersOnly = false,
 ): Promise<CatalogFilterField[]> {
-  const categoryFilter = await loadCategoryFilterField();
-  return offersOnly ? [categoryFilter] : [categoryFilter, offerFilter];
+  if (offersOnly) return [await loadCategoryFilterField()];
+  const [categoryFilter, collections] = await Promise.all([
+    loadCategoryFilterField(),
+    prisma.collection.findMany({ orderBy: [{ name: "asc" }, { id: "asc" }], select: { id: true, name: true } }),
+  ]);
+  return [categoryFilter, offerFilter,
+    { name: "coleccion", label: "Colección", options: collections.map(({ id, name }) => ({ value: String(id), label: name })) },
+    { name: "publicacion", label: "Publicación", options: [{ value: "activos", label: "Publicados" }, { value: "inactivos", label: "Desactivados" }] },
+  ];
 }
 
 export async function loadInventoryFilterFields(): Promise<
@@ -118,6 +128,9 @@ export async function loadProductTable(
   const { query, sort, filters, offersOnly = false } = options;
   const name = matchCatalogName(query);
   const categoryId = filters.categoria ? Number(filters.categoria) : undefined;
+  const collectionId = "coleccion" in filters && filters.coleccion ? Number(filters.coleccion) : undefined;
+  const publication = "publicacion" in filters ? filters.publicacion : undefined;
+  const isActive = publication === undefined ? undefined : publication === "activos";
   const offer = offersOnly
     ? "si"
     : "oferta" in filters
@@ -126,12 +139,16 @@ export async function loadProductTable(
   const availability =
     "disponibilidad" in filters ? filters.disponibilidad : undefined;
   const priceField = prisma.product.fields.price;
-  const where: Prisma.ProductWhereInput = { name, categoryId };
-  if (offer === "si") where.discountPrice = { gt: 0, lt: priceField };
+  const where: Prisma.ProductWhereInput = {
+    categoryId, isActive,
+    collections: collectionId === undefined ? undefined : { some: { collectionId } },
+    AND: name ? [{ OR: [{ name }, { sku: name }] }] : [],
+  };
+  if (offer === "si") where.discountPrice = { gte: 0, lt: priceField };
   if (offer === "no")
     where.OR = [
       { discountPrice: null },
-      { discountPrice: { lte: 0 } },
+      { discountPrice: { lt: 0 } },
       { discountPrice: { gte: priceField } },
     ];
   if (availability === "agotado") where.stock = 0;
@@ -143,6 +160,7 @@ export async function loadProductTable(
   if (sort?.id === "name") orderBy.push({ name: direction });
   if (sort?.id === "category") orderBy.push({ category: { name: direction } });
   if (sort?.id === "stock") orderBy.push({ stock: direction });
+  if (sort?.id === "createdAt") orderBy.push({ createdAt: { sort: direction, nulls: "last" } });
   if (sort?.id === "collections")
     orderBy.push({ collections: { _count: direction } });
   orderBy.push({ id: "desc" });
@@ -159,17 +177,22 @@ export async function loadProductTable(
           select: productSelect,
         });
       const conditions: Prisma.Sql[] = [];
-      if (name)
-        conditions.push(Prisma.sql`"name" ILIKE ${`%${name.contains}%`}`);
+      if (name) {
+        const term = `%${name.contains}%`;
+        conditions.push(Prisma.sql`("name" ILIKE ${term} OR "sku" ILIKE ${term})`);
+      }
       if (categoryId !== undefined)
         conditions.push(Prisma.sql`"categoryId" = ${categoryId}`);
+      if (collectionId !== undefined)
+        conditions.push(Prisma.sql`EXISTS (SELECT 1 FROM "ProductCollection" pc WHERE pc."productId" = "Product"."id" AND pc."collectionId" = ${collectionId})`);
+      if (isActive !== undefined) conditions.push(Prisma.sql`"isActive" = ${isActive}`);
       if (offer === "si")
         conditions.push(
-          Prisma.sql`"discountPrice" > 0 AND "discountPrice" < "price"`,
+          Prisma.sql`"discountPrice" >= 0 AND "discountPrice" < "price"`,
         );
       if (offer === "no")
         conditions.push(
-          Prisma.sql`("discountPrice" IS NULL OR "discountPrice" <= 0 OR "discountPrice" >= "price")`,
+          Prisma.sql`("discountPrice" IS NULL OR "discountPrice" < 0 OR "discountPrice" >= "price")`,
         );
       if (availability === "agotado") conditions.push(Prisma.sql`"stock" = 0`);
       if (availability === "bajo")
@@ -184,7 +207,7 @@ export async function loadProductTable(
       const priceDirection = sort.desc ? Prisma.sql`DESC` : Prisma.sql`ASC`;
       const ids = await db.$queryRaw<{ id: number }[]>`
       SELECT "id" FROM "Product" ${filter}
-      ORDER BY COALESCE("discountPrice", "price") ${priceDirection}, "id" DESC
+      ORDER BY CASE WHEN "discountPrice" >= 0 AND "discountPrice" < "price" THEN "discountPrice" ELSE "price" END ${priceDirection}, "id" DESC
       LIMIT ${window.take} OFFSET ${window.skip}
     `;
       const matches = await db.product.findMany({

@@ -1,6 +1,7 @@
 import AddProductForm from "@/src/features/admin/products/components/AddProductForm";
 import ProductEditorHeader from "@/src/features/admin/products/components/ProductEditorHeader";
 import ProductForm from "@/src/features/admin/products/components/ProductForm";
+import { getImageUploadConfig } from "@/src/features/admin/products/image-upload-server-config";
 import { requireAdmin } from "@/src/lib/auth-server";
 import { prisma } from "@/src/lib/prisma";
 
@@ -20,7 +21,10 @@ export default async function NewProductPage() {
         description="Completa los datos para publicar el producto en la tienda."
       />
       <AddProductForm>
-        <ProductForm categories={categories} />
+        <ProductForm
+          categories={categories}
+          uploadConfig={getImageUploadConfig()}
+        />
       </AddProductForm>
     </div>
   );

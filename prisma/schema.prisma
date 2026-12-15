@@ -47,11 +47,22 @@ model Product {
   id            Int    @id @default(autoincrement())
   name          String
   slug          String @unique
+  sku           String? @unique
+  isActive      Boolean @default(true)
+  createdAt     DateTime? @default(now())
   description   String
+  shortDescription String?
+  descriptionDocument String?
+  specifications String?
+  features      String?
+  compatibility String?
+  boxContents   String?
+  warranty      String?
   price         Int
   discountPrice Int?
   stock         Int    @default(0)
   image         String
+  gallery       String[] @default([])
 
   ratings Rating[]
 
@@ -82,6 +93,7 @@ model ProductCollection {
   collection Collection @relation(fields: [collectionId], references: [id])
 
   @@id([productId, collectionId])
+  @@index([collectionId, productId])
 }
 
 model Order {
@@ -107,6 +119,7 @@ model Order {
   street    String
   number    String
   apartment String?
+  shippingAddress Json?
 
   // TOTALES
   subtotal Float
@@ -210,10 +223,37 @@ model User {
   sessions      Session[]
   accounts      Account[]
   orders        Order[]
+  shippingAddresses ShippingAddress[]
   inventoryMovements InventoryMovement[]
 
   @@unique([email])
   @@map("user")
+}
+
+model ShippingAddress {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  alias            String
+  receiverName     String
+  receiverLastName String
+  phone            String
+  street           String
+  number           String
+  apartment        String?
+  region           String
+  commune          String
+  city             String
+  country          String   @default("CL")
+  postalCode       String?
+  references       String?
+  latitude         Float?
+  longitude        Float?
+  isDefault        Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([userId, createdAt])
 }
 
 model Session {

@@ -11,7 +11,12 @@ export default function Footer() {
           {/* 1️⃣ BRAND + SUSCRIPCIÓN */}
           <div className="flex flex-col gap-4">
             <h2>
-              <Image src="/images/logo.png" alt={storeName} width={168} height={112} />
+              <Image
+                src="/images/logo.png"
+                alt={storeName}
+                width={168}
+                height={112}
+              />
             </h2>
 
             <Link href="/productos" className="underline">
@@ -68,7 +73,8 @@ export default function Footer() {
 
         {/* BOTTOM */}
         <div className="border-t border-gray-800 mt-10 pt-6 text-center text-sm text-gray-500">
-          © {new Date().getFullYear()} {storeName}. Todos los derechos reservados.
+          © {new Date().getFullYear()} {storeName}. Todos los derechos
+          reservados.
         </div>
       </div>
     </footer>

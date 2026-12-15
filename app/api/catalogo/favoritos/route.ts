@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     );
 
   const products = await prisma.product.findMany({
-    where: { id: { in: ids } },
+    where: { isActive: true, id: { in: ids } },
     select: { id: true, slug: true, name: true, image: true },
   });
   return Response.json(products, { headers: { "Cache-Control": "no-store" } });

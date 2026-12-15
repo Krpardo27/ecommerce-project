@@ -11,8 +11,25 @@ export {
 } from "./catalog-filters";
 export type CatalogProduct = Pick<
   Product,
-  "id" | "slug" | "name" | "description" | "price" | "discountPrice" | "image" | "stock"
+  | "id"
+  | "slug"
+  | "name"
+  | "description"
+  | "price"
+  | "discountPrice"
+  | "image"
+  | "stock"
 >;
+export const catalogProductSelect = {
+  id: true,
+  slug: true,
+  name: true,
+  description: true,
+  price: true,
+  discountPrice: true,
+  image: true,
+  stock: true,
+} satisfies Record<keyof CatalogProduct, true>;
 
 export const getCategories = cache(async () =>
   prisma.category.findMany({
@@ -34,7 +51,7 @@ export async function findPage(f: ReturnType<typeof filters>, ids?: number[]) {
       : f.orden === "mayor"
         ? Prisma.sql`${price} DESC`
         : Prisma.sql`name ASC`;
-  const conditions: Prisma.Sql[] = [];
+  const conditions = [Prisma.sql`"isActive"`];
   if (ids) conditions.push(Prisma.sql`"categoryId" IN (${Prisma.join(ids)})`);
   if (f.oferta) conditions.push(sale);
   if (f.min !== undefined) conditions.push(Prisma.sql`${price} >= ${f.min}`);
@@ -49,7 +66,7 @@ export async function findPage(f: ReturnType<typeof filters>, ids?: number[]) {
   const rows = await prisma.$queryRaw<
     CatalogProduct[]
   >`SELECT id, name, slug, description, price, "discountPrice", image, stock FROM "Product"
-    ${conditions.length ? Prisma.sql`WHERE ${Prisma.join(conditions, " AND ")}` : Prisma.empty}
+    WHERE ${Prisma.join(conditions, " AND ")}
     ORDER BY ${order}, id ASC LIMIT ${PAGE_SIZE + Number(canAdvance)} OFFSET ${(f.pagina - 1) * PAGE_SIZE}`;
   return {
     products: rows.slice(0, PAGE_SIZE),

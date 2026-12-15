@@ -1,6 +1,7 @@
 "use server";
 
 import { requireAdmin } from "@/src/lib/auth-server";
+import { productImageFolder } from "@/src/features/products/product-images";
 import { prisma } from "@/src/lib/prisma";
 import { redirect } from "next/navigation";
 import {
@@ -25,6 +26,14 @@ export async function createProductAction(
       error:
         "El nombre debe contener letras latinas o números para generar la URL.",
     };
+
+  const wrongFolder = [input.data.image, ...input.data.gallery].some((image) => {
+    const folder = productImageFolder(image);
+    return folder !== undefined && folder !== slug;
+  });
+  if (wrongFolder) return {
+    error: "El nombre cambió después de subir las imágenes. Restaura el nombre anterior o vuelve a subirlas para usar la carpeta correcta.",
+  };
 
   const result = await runProductMutation("create", () =>
     prisma.$transaction(async (tx) => {

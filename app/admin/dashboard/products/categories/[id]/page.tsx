@@ -11,7 +11,10 @@ import {
   DeleteCategoryForm,
 } from "@/src/features/admin/categories/CategoryForms";
 import { categoryParentOptions } from "@/src/features/admin/categories/category-tree";
-import { categoriesPath, parseCategoryId } from "@/src/features/admin/categories/category-form";
+import {
+  categoriesPath,
+  parseCategoryId,
+} from "@/src/features/admin/categories/category-form";
 import { requireAdmin } from "@/src/lib/auth-server";
 import { prisma } from "@/src/lib/prisma";
 
@@ -44,8 +47,9 @@ export default async function EditCategoryPage({
 
   const allParentOptions = categoryParentOptions(categories);
   const parentLabel = category.parentId
-    ? allParentOptions.find(({ id: parentId }) => parentId === category.parentId)
-        ?.label
+    ? allParentOptions.find(
+        ({ id: parentId }) => parentId === category.parentId,
+      )?.label
     : undefined;
 
   return (
@@ -76,7 +80,9 @@ export default async function EditCategoryPage({
         </h2>
         <p className="text-sm text-zinc-700">
           {category._count.products} productos asignados directamente
-          {parentLabel ? ` · Dentro de ${parentLabel}` : " · Categoría principal"}
+          {parentLabel
+            ? ` · Dentro de ${parentLabel}`
+            : " · Categoría principal"}
         </p>
         <p className="text-sm text-zinc-700">
           {category._count.children} subcategorías

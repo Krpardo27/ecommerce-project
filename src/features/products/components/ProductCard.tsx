@@ -11,10 +11,7 @@ type Props = {
   variant?: "default" | "flash";
 };
 
-export default function ProductCard({
-  product,
-  variant = "default",
-}: Props) {
+export default function ProductCard({ product, variant = "default" }: Props) {
   const hasDiscount =
     product.discountPrice !== null &&
     product.discountPrice !== undefined &&
@@ -22,13 +19,12 @@ export default function ProductCard({
 
   const discount = hasDiscount
     ? Math.round(
-        ((product.price - product.discountPrice!) / product.price) * 100
+        ((product.price - product.discountPrice!) / product.price) * 100,
       )
     : null;
 
   return (
     <div className="group h-[350px] rounded-xl bg-white shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden">
-      
       {/* IMAGE */}
       <div className="relative h-[200px] md:h-[220px] bg-neutral-100 flex items-center justify-center">
         <div className="relative w-[140px] md:w-[160px] h-[200px] md:h-[220px]">

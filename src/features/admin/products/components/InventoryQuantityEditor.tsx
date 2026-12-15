@@ -89,6 +89,7 @@ export default function InventoryQuantityEditor({
       className={compact ? "min-w-72 space-y-2" : "space-y-4"}
     >
       <input type="hidden" name="method" value="set" />
+      <input type="hidden" name="expectedStock" value={product.stock} />
       {!showNote && <input type="hidden" name="note" value="" />}
       <div
         className={

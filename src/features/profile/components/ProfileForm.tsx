@@ -1,7 +1,5 @@
-'use client'
+"use client";
 
 export default function ProfileForm() {
-  return (
-    <div>ProfileForm</div>
-  )
+  return <div>ProfileForm</div>;
 }

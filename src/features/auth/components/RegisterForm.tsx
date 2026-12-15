@@ -58,8 +58,11 @@ export default function RegisterForm() {
           placeholder="Ej. Juan Pérez"
           {...register("name")}
           aria-invalid={errors.name ? "true" : "false"}
+          aria-describedby={errors.name ? "name-error" : undefined}
         />
-        {errors.name && <FormErrors>{errors.name.message}</FormErrors>}
+        {errors.name && (
+          <FormErrors id="name-error">{errors.name.message}</FormErrors>
+        )}
       </div>
 
       <div style={{ marginBottom: "1rem" }}>
@@ -70,8 +73,11 @@ export default function RegisterForm() {
           placeholder="tu@email.com"
           {...register("email")}
           aria-invalid={errors.email ? "true" : "false"}
+          aria-describedby={errors.email ? "email-error" : undefined}
         />
-        {errors.email && <FormErrors>{errors.email.message}</FormErrors>}
+        {errors.email && (
+          <FormErrors id="email-error">{errors.email.message}</FormErrors>
+        )}
       </div>
 
       <div style={{ marginBottom: "1rem" }}>
@@ -82,8 +88,11 @@ export default function RegisterForm() {
           placeholder="Mínimo 8 caracteres"
           {...register("password")}
           aria-invalid={errors.password ? "true" : "false"}
+          aria-describedby={errors.password ? "password-error" : undefined}
         />
-        {errors.password && <FormErrors>{errors.password.message}</FormErrors>}
+        {errors.password && (
+          <FormErrors id="password-error">{errors.password.message}</FormErrors>
+        )}
       </div>
 
       <div style={{ marginBottom: "1.5rem" }}>
@@ -94,9 +103,14 @@ export default function RegisterForm() {
           placeholder="Repite tu contraseña"
           {...register("confirmPassword")}
           aria-invalid={errors.confirmPassword ? "true" : "false"}
+          aria-describedby={
+            errors.confirmPassword ? "confirm-password-error" : undefined
+          }
         />
         {errors.confirmPassword && (
-          <FormErrors>{errors.confirmPassword.message}</FormErrors>
+          <FormErrors id="confirm-password-error">
+            {errors.confirmPassword.message}
+          </FormErrors>
         )}
       </div>
 

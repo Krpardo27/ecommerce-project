@@ -8,7 +8,11 @@ type Props = {
   storeHref?: string;
 };
 
-export default function ProductEditorHeader({ title, description, storeHref }: Props) {
+export default function ProductEditorHeader({
+  title,
+  description,
+  storeHref,
+}: Props) {
   return (
     <header className="space-y-4">
       <Link
@@ -19,9 +23,15 @@ export default function ProductEditorHeader({ title, description, storeHref }: P
       </Link>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="mb-1 text-xs font-bold tracking-widest text-red-800 uppercase">Catálogo</p>
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">{title}</h1>
-          <p className="mt-2 max-w-prose text-sm wrap-anywhere text-zinc-600 sm:text-base">{description}</p>
+          <p className="mb-1 text-xs font-bold tracking-widest text-red-800 uppercase">
+            Catálogo
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
+            {title}
+          </h1>
+          <p className="mt-2 max-w-prose text-sm wrap-anywhere text-zinc-600 sm:text-base">
+            {description}
+          </p>
         </div>
         {storeHref && (
           <Link

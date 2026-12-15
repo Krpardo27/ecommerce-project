@@ -3,7 +3,7 @@
 import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useId, useState } from "react";
 import Link from "next/link";
-import type { Product } from "@/src/generated/prisma/client";
+import type { CatalogProduct } from "@/src/features/products/catalog";
 import { storeName } from "@/src/shared/brand";
 import ProductImage from "@/src/features/products/components/ProductImage";
 import ProductPrice from "@/src/features/products/components/ProductPrice";
@@ -11,7 +11,7 @@ import ProductPrice from "@/src/features/products/components/ProductPrice";
 export default function HeroCarousel({
   products: slides,
 }: {
-  products: Product[];
+  products: CatalogProduct[];
 }) {
   const id = useId();
   const [emblaRef, emblaApi] = useEmblaCarousel({

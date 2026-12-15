@@ -23,7 +23,7 @@ const links = [
   },
   {
     href: "/mi-cuenta/direcciones",
-    label: "Direcciones de entrega",
+    label: "Mis direcciones",
     icon: FiMapPin,
   },
   { href: "/favoritos", label: "Favoritos del navegador", icon: FiHeart },
@@ -51,6 +51,11 @@ export default function UserSidebar({ name }: { name: string }) {
     (words.length > 1 ? words[words.length - 1].charAt(0) : "")
   ).toLocaleUpperCase("es-CL");
   const path = usePathname();
+  const activeLink = links.find(
+    ({ href }) =>
+      path === href ||
+      (href === "/mi-cuenta/pedidos" && path.startsWith(`${href}/`)),
+  );
   const navigation = (
     <nav aria-label="Mi cuenta">
       <ul className="divide-y divide-zinc-100">
@@ -61,7 +66,7 @@ export default function UserSidebar({ name }: { name: string }) {
               aria-current={
                 path === href
                   ? "page"
-                  : href === "/mi-cuenta/pedidos" && path.startsWith(`${href}/`)
+                  : activeLink?.href === href
                     ? "location"
                     : undefined
               }
@@ -89,7 +94,7 @@ export default function UserSidebar({ name }: { name: string }) {
   return (
     <aside
       aria-label="Área de cliente"
-      className="min-w-0 border border-b-0 border-zinc-200 bg-white lg:border-b"
+      className="min-w-0 rounded-xl border border-zinc-200 bg-white lg:rounded-none"
     >
       <div className="lg:sticky lg:top-0 lg:max-h-dvh lg:overflow-y-auto">
         <div className="flex items-center gap-3 px-4 py-4 lg:flex-col lg:gap-4 lg:px-6 lg:py-8 lg:text-center">
@@ -104,6 +109,11 @@ export default function UserSidebar({ name }: { name: string }) {
             <p className="break-words font-semibold">
               {name ? `¡Hola, ${name}!` : "Mi cuenta"}
             </p>
+            {activeLink && (
+              <p className="mt-1 text-sm font-medium text-red-700 lg:hidden">
+                {activeLink.label}
+              </p>
+            )}
           </div>
           <MobileNavMenu label="Menú de mi cuenta">
             {navigation}

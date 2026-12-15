@@ -7,9 +7,7 @@ export default function ResetPasswordPage() {
       <div className="w-full max-w-md bg-white border border-gray-100 rounded-2xl shadow-sm p-8">
         {/* HEADER */}
         <div className="mb-6 text-center">
-          <Heading level={1}>
-            Nueva contraseña
-          </Heading>
+          <Heading level={1}>Nueva contraseña</Heading>
           <p className="text-sm text-gray-500 mt-2">
             Ingresa tu nueva contraseña para continuar
           </p>
