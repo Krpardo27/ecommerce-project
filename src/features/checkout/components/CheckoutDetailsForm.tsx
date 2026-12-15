@@ -7,7 +7,11 @@ import type { CheckoutInput } from "../schema";
 import { chileRegions } from "@/src/data/chile";
 import { formatRUT } from "@/src/utils/formatRUT";
 
-export default function CheckoutDetailsForm() {
+export default function CheckoutDetailsForm({
+  usingSavedAddress = false,
+}: {
+  usingSavedAddress?: boolean;
+}) {
   const {
     register,
     watch,
@@ -42,6 +46,7 @@ export default function CheckoutDetailsForm() {
               <FormLabel htmlFor="receiverName">Nombre</FormLabel>
               <FormInput
                 id="receiverName"
+                readOnly={usingSavedAddress}
                 autoComplete="given-name"
                 {...accessibility("receiverName")}
                 maxLength={100}
@@ -58,6 +63,7 @@ export default function CheckoutDetailsForm() {
               <FormLabel htmlFor="receiverLastName">Apellido</FormLabel>
               <FormInput
                 id="receiverLastName"
+                readOnly={usingSavedAddress}
                 autoComplete="family-name"
                 {...accessibility("receiverLastName")}
                 maxLength={100}
@@ -120,6 +126,7 @@ export default function CheckoutDetailsForm() {
               <FormLabel htmlFor="phone">Teléfono</FormLabel>
               <FormInput
                 id="phone"
+                readOnly={usingSavedAddress}
                 autoComplete="tel"
                 {...accessibility("phone")}
                 type="tel"
@@ -134,11 +141,11 @@ export default function CheckoutDetailsForm() {
         </div>
       </div>
 
-      {/* DIVIDER */}
-      <div className="border-t border-black/10 pt-4" />
-
       {/* DIRECCIÓN */}
-      <div className="space-y-4">
+      <div
+        hidden={usingSavedAddress}
+        className="space-y-4 border-t border-black/10 pt-6"
+      >
         <h2 className="text-xl font-semibold">Dirección de envío</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -175,6 +182,7 @@ export default function CheckoutDetailsForm() {
               {...accessibility("commune")}
               className={selectClass}
               {...register("commune")}
+              value={watch("commune") ?? ""}
               disabled={!selectedRegion}
             >
               <option value="">Selecciona una comuna</option>

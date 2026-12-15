@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isProductImage } from "@/src/features/products/product-images";
 
 export const MAX_QUANTITY = 10;
 export const MAX_LINES = 50;
@@ -8,7 +9,7 @@ export const clp = z.int().nonnegative().max(2147483647);
 
 const cartLine = z.object({
   id: productId, quantity, name: z.string().trim().min(1).max(300),
-  image: z.string().max(512).regex(/^\/images\/(?:[\w-]+\/)*[\w.-]+\.(?:png|jpe?g|webp|avif)$/i),
+  image: z.string().max(512).refine(isProductImage),
   price: clp, discountPrice: clp.nullable(),
 }).refine(p => p.discountPrice === null || p.discountPrice <= p.price);
 

@@ -10,6 +10,7 @@ import {
   type InventoryAdjustmentState,
 } from "../inventory-adjustment";
 import { revalidateProducts, runProductMutation } from "./product-mutation";
+import { stockInput } from "../schemas/product.schema";
 
 export async function adjustInventoryAction(
   productId: number,
@@ -25,6 +26,8 @@ export async function adjustInventoryAction(
   const input = readInventoryAdjustment(form);
 
   if (!("data" in input) || !input.data) return input;
+  const expected = stockInput.safeParse(form.get("expectedStock"));
+  if (!expected.success) return { error: "No se pudo comprobar el stock anterior. Recarga el inventario." };
 
   const { quantity, reason, note } = input.data;
   const values = {
@@ -47,6 +50,11 @@ export async function adjustInventoryAction(
           error: `El stock no puede superar ${MAX_INVENTORY_STOCK.toLocaleString("es-CL")} unidades.`,
           values,
         };
+      const conflict = {
+        error: "El stock cambió desde que abriste el formulario. Recarga la página y revisa el valor actual antes de ajustar.",
+        values,
+      };
+      if (current.stock !== expected.data) return conflict;
       if (targetStock === current.stock)
         return { notice: "El stock no cambió; no se registró un movimiento." };
 
@@ -56,12 +64,7 @@ export async function adjustInventoryAction(
         select: { id: true, name: true, stock: true },
       });
       const product = updated[0];
-      if (!product)
-        return {
-          error:
-            "El stock cambió mientras realizabas el ajuste. Revisa el valor actual e inténtalo nuevamente.",
-          values,
-        };
+      if (!product) return conflict;
 
       await tx.inventoryMovement.create({
         data: {

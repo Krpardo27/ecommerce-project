@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { descriptionText, readDescriptionDocument } from "@/src/features/products/description-document";
 import {
   productSchema,
   type ProductFieldName,
@@ -42,7 +43,11 @@ export function readProductForm(form: FormData): ProductFormResult {
   for (const name of productFieldNames) input[name] = form.get(name) ?? "";
 
   const result = productSchema.safeParse(input);
-  if (result.success) return { data: result.data };
+  if (result.success) {
+    const { descriptionDocument } = result.data;
+    const document = descriptionDocument && readDescriptionDocument(descriptionDocument);
+    return { data: { ...result.data, description: document ? descriptionText(document).trim() : result.data.description } };
+  }
 
   const values: ProductFormValues = {};
   for (const name of productFieldNames) {

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { productCloudPath } from "./src/features/products/product-images";
 
 const contentSecurityPolicyReportOnly = [
   "default-src 'self'",
@@ -36,6 +37,13 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: ["*", "*/*"].map((pattern) => ({
+      protocol: "https" as const, hostname: "res.cloudinary.com", port: "",
+      pathname: `${productCloudPath}v*/ecommerce-products/${pattern}`, search: "",
+    })),
+    maximumRedirects: 0,
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

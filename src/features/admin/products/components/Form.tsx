@@ -9,10 +9,7 @@ export default function Form(props: Props) {
   return (
     <form
       {...props}
-      className={clsx(
-        "flex min-w-0 flex-col gap-5 text-zinc-950",
-        className,
-      )}
+      className={clsx("flex min-w-0 flex-col gap-5 text-zinc-950", className)}
     >
       {children}
     </form>

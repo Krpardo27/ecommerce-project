@@ -1,8 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { ImSpinner8 } from "react-icons/im";
-import { storeName } from "@/src/shared/brand";
+import { useEffect, useRef, type ReactNode } from "react";
+import InlineSpinner from "@/src/shared/components/ui/InlineSpinner";
 import { accountPath, useLoginFlow } from "../hooks/use-login-flow";
 import LoginForm from "./LoginForm";
 
@@ -15,54 +14,49 @@ export default function LoginScreen({
 }) {
   const { phase, login } = useLoginFlow();
   const busy = phase !== "idle";
+  const continueLink = useRef<HTMLAnchorElement>(null);
+  const progress =
+    phase === "signing-in"
+      ? "Comprobando tus datos."
+      : phase === "preparing"
+        ? "Abriendo tu cuenta."
+        : "";
+
+  useEffect(() => {
+    if (phase === "navigation-timeout") continueLink.current?.focus();
+  }, [phase]);
 
   return (
-    <div className="relative min-h-dvh" aria-busy={busy}>
-      <div inert={busy}>
-        <section className="grid min-h-dvh lg:grid-cols-2">
-          <div className="relative hidden lg:block">{illustration}</div>
-          <div className="flex flex-col px-4 py-12 sm:px-10 lg:justify-center lg:px-16">
-            {heading}
-            <LoginForm login={login} disabled={busy} />
-          </div>
-        </section>
-      </div>
-      {busy && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-zinc-950/40 px-4 py-4 backdrop-blur-sm sm:px-6 sm:py-12">
-          <section
-            aria-label="Estado del inicio de sesión"
-            className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-white/70 bg-white/95 p-6 text-center shadow-2xl sm:max-h-[calc(100dvh-6rem)] sm:p-8"
+    <section className="grid min-h-dvh lg:grid-cols-2">
+      <div className="relative hidden lg:block">{illustration}</div>
+      <div className="flex flex-col px-4 py-12 sm:px-10 lg:justify-center lg:px-16">
+        {heading}
+        <LoginForm login={login} disabled={busy}>
+          <p
+            role="status"
+            className="flex items-center gap-2 text-sm text-zinc-600 [&:not(:empty)]:mt-3"
           >
-            <p className="mb-8 text-2xl font-bold tracking-tight">{storeName}</p>
-            {phase === "navigation-timeout" ? (
+            {progress && (
               <>
-                <p role="alert">La página está tardando en abrirse.</p>
-                <a
-                  href={accountPath}
-                  className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-zinc-900 px-5 py-3 text-sm text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D44444]"
-                >
-                  Continuar a mi cuenta
-                </a>
+                <InlineSpinner />
+                {progress}
               </>
-            ) : (
-              <div role="status" aria-live="polite">
-                <ImSpinner8
-                  aria-hidden="true"
-                  className="mx-auto mb-5 size-10 text-red-700 motion-safe:animate-spin"
-                />
-                <h1 className="text-xl font-semibold text-zinc-900">
-                  Iniciando sesión…
-                </h1>
-                <p className="mt-2 text-sm text-zinc-600">
-                  {phase === "signing-in"
-                    ? "Comprobando tus datos."
-                    : "Abriendo tu cuenta."}
-                </p>
-              </div>
             )}
-          </section>
-        </div>
-      )}
-    </div>
+          </p>
+          {phase === "navigation-timeout" && (
+            <div className="mt-3 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-700">
+              <p role="alert">Tu cuenta está tardando en abrirse.</p>
+              <a
+                ref={continueLink}
+                href={accountPath}
+                className="inline-flex min-h-11 items-center font-semibold text-zinc-900 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+              >
+                Continuar a mi cuenta
+              </a>
+            </div>
+          )}
+        </LoginForm>
+      </div>
+    </section>
   );
 }

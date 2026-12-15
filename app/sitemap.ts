@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       select: { slug: true },
       orderBy: { id: "asc" },
     }),
-    prisma.product.findMany({ select: { slug: true }, orderBy: { id: "asc" } }),
+    prisma.product.findMany({ where: { isActive: true }, select: { slug: true }, orderBy: { id: "asc" } }),
     prisma.sitePage.findMany({
       where: { publishedAt: { not: null } },
       select: { slug: true, publishedAt: true },

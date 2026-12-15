@@ -15,7 +15,10 @@ export async function runProductMutation<T>(
     return { data: await write() } as const;
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
-      if (error.code === "P2002" && operation === "create") {
+      if (error.code === "P2002" && operation !== "delete") {
+        const target = error.meta?.target;
+        if (operation === "update" || (Array.isArray(target) ? target.includes("sku") : String(target).includes("sku")))
+          return { error: "Ya existe un producto con ese SKU." } as const;
         return {
           error: "Ya existe un producto con esa URL. Usa un nombre distinto.",
         } as const;

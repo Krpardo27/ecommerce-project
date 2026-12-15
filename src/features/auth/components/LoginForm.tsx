@@ -1,6 +1,7 @@
 "use client";
 
 import { useForm } from "react-hook-form";
+import type { ReactNode } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type SignInInput, SignInSchema } from "../schemas/authSchema";
 import {
@@ -17,9 +18,11 @@ import { FiKey, FiUserPlus } from "react-icons/fi";
 export default function LoginForm({
   login,
   disabled,
+  children,
 }: {
   login: (data: SignInInput) => Promise<void>;
   disabled: boolean;
+  children: ReactNode;
 }) {
   const {
     register,
@@ -31,7 +34,12 @@ export default function LoginForm({
   });
 
   return (
-    <Form onSubmit={handleSubmit(login)} className="w-full max-w-md mx-auto">
+    <Form
+      onSubmit={
+        disabled ? (event) => event.preventDefault() : handleSubmit(login)
+      }
+      className="w-full max-w-md mx-auto"
+    >
       <div className="bg-white space-y-4">
         {/* EMAIL */}
         <div className="space-y-1">
@@ -40,9 +48,14 @@ export default function LoginForm({
             type="email"
             id="email"
             placeholder="Ingresa tu Email"
+            readOnly={disabled}
             {...register("email")}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "email-error" : undefined}
           />
-          {errors.email && <FormErrors>{errors.email.message}</FormErrors>}
+          {errors.email && (
+            <FormErrors id="email-error">{errors.email.message}</FormErrors>
+          )}
         </div>
 
         {/* PASSWORD */}
@@ -52,23 +65,31 @@ export default function LoginForm({
             autoComplete="current-password"
             id="password"
             placeholder="Ingresa tu contraseña"
+            readOnly={disabled}
             {...register("password")}
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={errors.password ? "password-error" : undefined}
           />
           {errors.password && (
-            <FormErrors>{errors.password.message}</FormErrors>
+            <FormErrors id="password-error">
+              {errors.password.message}
+            </FormErrors>
           )}
         </div>
 
         {/* ACTION ROW */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-          <FormSubmit disabled={disabled} value="Iniciar sesión" />
-          <Link
-            href="/auth/forgot-password"
-            className="flex items-center gap-1 text-zinc-500 hover:text-zinc-800 transition"
-          >
-            <FiKey size={14} />
-            <span>¿Olvidaste tu contraseña?</span>
-          </Link>
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+            <FormSubmit disabled={disabled} value="Iniciar sesión" />
+            <Link
+              href="/auth/forgot-password"
+              className="flex items-center gap-1 text-zinc-500 hover:text-zinc-800 transition"
+            >
+              <FiKey size={14} />
+              <span>¿Olvidaste tu contraseña?</span>
+            </Link>
+          </div>
+          {children}
         </div>
       </div>
       <nav>

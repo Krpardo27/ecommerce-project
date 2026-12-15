@@ -30,6 +30,7 @@ import { toast } from "sonner";
 import {
   productsPath,
   readProductForm,
+  productSlug,
   type ProductFormState,
 } from "../product-form";
 import type {
@@ -40,24 +41,43 @@ import Form from "./Form";
 import FormErrors from "./FormErrors";
 import FormInput, { formControlClass } from "./FormInput";
 import InventoryQuantityEditor from "./InventoryQuantityEditor";
+import ImageUpload from "./ImageUpload";
+import type { ImageUploadConfig } from "../image-upload-config";
+import ProductDescriptionEditor from "./ProductDescriptionEditor";
+import CharacterCount from "./CharacterCount";
+import {
+  maxProductDescriptionLength,
+  maxProductShortDescriptionLength,
+} from "@/src/features/products/description-document";
+import {
+  maxProductInformationLength,
+  productInformationFields,
+  readProductInformation,
+} from "@/src/features/products/product-information";
 import { useProductForm, type ProductFormOptions } from "./ProductFormProvider";
 
 type Props = {
-  product?: ProductFields & { id: number };
+  product?: ProductFields & { id: number; slug: string };
   categories: { id: number; name: string }[];
+  uploadConfig: ImageUploadConfig | null;
 };
 
 const actionClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800 disabled:cursor-not-allowed disabled:opacity-50";
 
 const fieldHints: Partial<Record<ProductFieldName, string>> = {
+  shortDescription: "Se muestra junto al precio en la ficha.",
+  description: `Hasta ${maxProductDescriptionLength} caracteres. Se muestra en la sección de detalles.`,
   discountPrice: "Déjalo vacío si no hay oferta.",
   stock:
     "Los pedidos registrados descuentan unidades. Con 0 el producto no se puede comprar.",
-  image: "Usa la ruta de una imagen disponible en /images/.",
 };
 
-export default function ProductForm({ product, categories }: Props) {
+export default function ProductForm({
+  product,
+  categories,
+  uploadConfig,
+}: Props) {
   const { saveAction, deleteAction, submitLabel } = useProductForm();
   const [state, submit, pending] = useActionState(saveAction, {});
   const [confirming, setConfirming] = useState(false);
@@ -66,13 +86,17 @@ export default function ProductForm({ product, categories }: Props) {
   const formId = useId();
   const [values, setValues] = useState({
     name: product?.name ?? "",
-    description: product?.description ?? "",
+    sku: product?.sku ?? "",
+    shortDescription: product?.shortDescription ?? "",
     price: String(product?.price ?? ""),
     discountPrice: String(product?.discountPrice ?? ""),
-    image: product?.image ?? "",
     categoryId: String(product?.categoryId ?? ""),
     ...state.values,
   });
+  const [images, setImages] = useState(() =>
+    product ? [product.image, ...product.gallery] : [],
+  );
+  const [uploading, setUploading] = useState(false);
   const [stockDraft, setStockDraft] = useState<string>();
   const stockValue =
     stockDraft ?? state.values?.stock ?? String(product?.stock ?? 10);
@@ -86,6 +110,10 @@ export default function ProductForm({ product, categories }: Props) {
   }, [formId, state]);
 
   async function validate(event: SubmitEvent<HTMLFormElement>) {
+    if (uploading) {
+      event.preventDefault();
+      return;
+    }
     const form = event.currentTarget;
     const formData = new FormData(form);
     const result = readProductForm(formData);
@@ -178,15 +206,78 @@ export default function ProductForm({ product, categories }: Props) {
                   required
                 />
               </ProductField>
-              <ProductField {...label("description")} label="Descripción">
-                <textarea
-                  {...field("description")}
-                  className={`${formControlClass} block resize-y`}
-                  placeholder="Describe las características principales del producto."
-                  required
-                  rows={4}
+              <ProductField {...label("sku")} label="SKU (opcional)">
+                <FormInput
+                  {...field("sku")}
+                  maxLength={64}
+                  autoCapitalize="characters"
                 />
               </ProductField>
+              <ProductField
+                {...label("shortDescription")}
+                label="Descripción corta (opcional)"
+              >
+                <textarea
+                  {...field("shortDescription")}
+                  aria-describedby={`${fieldId("shortDescription")}-${fieldError("shortDescription") ? "error" : "hint"} ${fieldId("shortDescription")}-count`}
+                  className={`${formControlClass} block resize-y`}
+                  placeholder="Resume las características principales."
+                  maxLength={maxProductShortDescriptionLength}
+                  rows={2}
+                />
+                <CharacterCount
+                  id={`${fieldId("shortDescription")}-count`}
+                  count={values.shortDescription.length}
+                  limit={maxProductShortDescriptionLength}
+                />
+              </ProductField>
+              <ProductField
+                {...label("description")}
+                error={
+                  fieldError("description") ?? fieldError("descriptionDocument")
+                }
+                label="Descripción larga"
+              >
+                <ProductDescriptionEditor
+                  id={fieldId("description")}
+                  initialText={product?.description ?? ""}
+                  initialDocument={product?.descriptionDocument}
+                  disabled={pending || confirming}
+                  invalid={Boolean(
+                    fieldError("description") ||
+                    fieldError("descriptionDocument"),
+                  )}
+                />
+              </ProductField>
+            </EditorCard>
+            <EditorCard
+              icon={FiPackage}
+              title="Apartados de la ficha"
+              description={`Son opcionales y admiten hasta ${maxProductInformationLength} caracteres cada uno. Los apartados vacíos no se muestran.`}
+            >
+              {productInformationFields.map(
+                ({ key, label: title, placeholder }) => {
+                  const value = product?.[key] ?? "";
+                  const content = readProductInformation(value);
+                  return (
+                    <ProductField
+                      key={key}
+                      {...label(key)}
+                      label={title}
+                      hint={placeholder}
+                    >
+                      <ProductDescriptionEditor
+                        id={fieldId(key)}
+                        informationField={{ name: key, label: title }}
+                        initialText={content?.text ?? value}
+                        initialDocument={content?.document}
+                        disabled={pending || confirming}
+                        invalid={Boolean(fieldError(key))}
+                      />
+                    </ProductField>
+                  );
+                },
+              )}
             </EditorCard>
             <EditorCard
               icon={FiTag}
@@ -281,16 +372,20 @@ export default function ProductForm({ product, categories }: Props) {
             </EditorCard>
             <EditorCard
               icon={FiImage}
-              title="Imagen"
-              description="Es la imagen principal de la ficha del producto."
+              title="Imágenes"
+              description="La portada se muestra también en el catálogo y el carrito."
             >
-              <ProductField {...label("image")} label="Ruta de la imagen">
-                <FormInput
-                  {...field("image")}
-                  required
-                  placeholder="/images/producto.png"
-                />
-              </ProductField>
+              <ImageUpload
+                images={images}
+                productSlug={product?.slug ?? productSlug(values.name)}
+                config={uploadConfig}
+                onChange={(next) => {
+                  setImages(next);
+                  setClientValidation(null);
+                }}
+                onUploading={setUploading}
+                error={fieldError("image") ?? fieldError("gallery")}
+              />
             </EditorCard>
           </div>
         </fieldset>
@@ -314,7 +409,9 @@ export default function ProductForm({ product, categories }: Props) {
             <button
               type="submit"
               className={`${actionClass} bg-red-800 text-white enabled:hover:bg-red-900`}
-              disabled={pending || confirming || !categories.length}
+              disabled={
+                pending || confirming || uploading || !categories.length
+              }
             >
               {product ? (
                 <FiSave aria-hidden="true" />

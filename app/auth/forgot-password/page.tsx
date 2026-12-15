@@ -8,7 +8,6 @@ export const metadata: Metadata = {
 };
 
 export default function ForgotPasswordPage() {
-
   return (
     <section className="min-h-dvh grid lg:grid-cols-2">
       {/* LEFT - IMAGE */}

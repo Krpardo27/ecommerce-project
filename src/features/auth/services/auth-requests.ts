@@ -77,7 +77,7 @@ export function requestReset({ email }: ForgotPasswordInput) {
         email,
         redirectTo: "/auth/reset-password",
       }),
-    "Si procede, recibirás instrucciones por correo.",
+    "Si el correo está registrado, recibirás instrucciones por correo.",
     "No se pudo procesar la solicitud.",
   );
 }

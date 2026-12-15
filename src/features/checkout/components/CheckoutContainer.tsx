@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useStore } from "@/src/store";
@@ -11,6 +12,19 @@ import { CheckoutSchema, type CheckoutInput } from "../schema";
 import { useCheckout } from "../use-checkout";
 import CheckoutDetailsForm from "./CheckoutDetailsForm";
 import CheckoutSummary from "./CheckoutSummary";
+import CheckoutAddressPicker from "./CheckoutAddressPicker";
+import type { SavedAddress } from "@/src/features/addresses/schema";
+
+const addressFields = [
+  "receiverName",
+  "receiverLastName",
+  "phone",
+  "region",
+  "commune",
+  "street",
+  "number",
+  "apartment",
+] as const;
 
 export default function CheckoutContainer() {
   const methods = useForm<CheckoutInput>({
@@ -23,6 +37,18 @@ export default function CheckoutContainer() {
     s.cart.reduce((sum, item) => sum + lineTotal(item), 0),
   );
   const { submit, pending, error, receipt } = useCheckout();
+  const [selected, setSelected] = useState<SavedAddress>();
+  const [editingAddress, setEditingAddress] = useState(false);
+
+  function selectAddress(address?: SavedAddress) {
+    setSelected(address);
+    methods.setValue("savedAddressId", address?.id);
+    if (!address) return;
+    for (const field of addressFields) {
+      methods.setValue(field, address[field] ?? "", { shouldDirty: true });
+      methods.clearErrors(field);
+    }
+  }
 
   if (receipt)
     return (
@@ -55,7 +81,23 @@ export default function CheckoutContainer() {
     );
   return (
     <FormProvider {...methods}>
-      <form method="post" noValidate onSubmit={methods.handleSubmit(submit)}>
+      <CheckoutAddressPicker
+        selected={selected}
+        onSelect={selectAddress}
+        onDefault={(address) => {
+          if (!methods.getValues(addressFields).some(Boolean))
+            selectAddress(address);
+        }}
+        disabled={!!pending}
+        onEditing={setEditingAddress}
+      />
+      <form
+        method="post"
+        noValidate
+        onSubmit={methods.handleSubmit((data) => {
+          if (!editingAddress) return submit(data);
+        })}
+      >
         {error && (
           <p
             role="alert"
@@ -80,12 +122,12 @@ export default function CheckoutContainer() {
           </a>
         </div>
         <fieldset
-          disabled={!!pending}
+          disabled={!!pending || editingAddress}
           aria-busy={!!pending}
           className="min-w-0"
         >
           <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(20rem,2fr)] lg:gap-8">
-            <CheckoutDetailsForm />
+            <CheckoutDetailsForm usingSavedAddress={Boolean(selected)} />
             <CheckoutSummary pending={pending} />
           </div>
         </fieldset>

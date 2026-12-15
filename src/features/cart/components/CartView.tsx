@@ -9,8 +9,7 @@ import { lineTotal } from "../pricing";
 import CartLine from "./CartLine";
 
 type AvailabilityData =
-  | { status: "ready"; stocks: Map<number, number> }
-  | { status: "error" };
+  { status: "ready"; stocks: Map<number, number> } | { status: "error" };
 
 type Availability = AvailabilityData | { status: "loading" };
 
