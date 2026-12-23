@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const existing = [
     "/",
     "/productos",
+    "/mercadolibre",
     "/about",
     "/contact",
     ...categories.map((c) => `/categoria/${encodeURIComponent(c.slug)}`),

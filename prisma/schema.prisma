@@ -274,3 +274,16 @@ model RateLimit {
   @@index([lastRequest])
   @@map("rateLimit")
 }
+
+model MercadoLibreConnection {
+  id                   String   @id @default("primary")
+  sellerId             String   @unique
+  accessTokenEncrypted String   @db.Text
+  refreshTokenEncrypted String  @db.Text
+  expiresAt            DateTime
+  scope                String
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@map("mercado_libre_connection")
+}
