@@ -3,6 +3,8 @@
 import { requireAdmin } from "@/src/lib/auth-server";
 import { prisma } from "@/src/lib/prisma";
 import { revalidatePath } from "next/cache";
+import type { Prisma } from "@/src/generated/prisma/client";
+import { productInformationFields } from "@/src/features/products/product-information";
 import {
   parseProductId,
   productsPath,
@@ -24,9 +26,18 @@ export async function updateProduct(
   const input = readProductForm(form);
   if (!("data" in input)) return input;
 
-  const { name, description, price, discountPrice, image, categoryId } =
-    input.data;
-  const fields = { name, description, price, discountPrice, image, categoryId };
+  const {
+    name, sku, shortDescription, description, descriptionDocument, price, discountPrice,
+    image, gallery, categoryId, specifications, features, compatibility, boxContents, warranty,
+  } = input.data;
+  const fields = {
+    name, sku, shortDescription, description, descriptionDocument, price, discountPrice,
+    image, gallery, categoryId, specifications, features, compatibility, boxContents, warranty,
+  };
+  const informationChanges = productInformationFields.flatMap(({ key }): Prisma.ProductWhereInput[] => [
+    { [key]: { not: fields[key] } },
+    ...(fields[key] === null ? [] : [{ [key]: null }]),
+  ]);
   const result = await runProductMutation("update", () =>
     prisma.$transaction(async (tx) => {
       const { count } = await tx.product.updateMany({
@@ -34,12 +45,20 @@ export async function updateProduct(
           id,
           OR: [
             { name: { not: name } },
+            { sku: { not: sku } },
+            ...(sku === null ? [] : [{ sku: null }]),
             { description: { not: description } },
+            { descriptionDocument: { not: descriptionDocument } },
+            ...(descriptionDocument === null ? [] : [{ descriptionDocument: null }]),
+            { shortDescription: { not: shortDescription } },
+            ...(shortDescription === null ? [] : [{ shortDescription: null }]),
             { price: { not: price } },
             { discountPrice: { not: discountPrice } },
             ...(discountPrice === null ? [] : [{ discountPrice: null }]),
             { image: { not: image } },
+            { NOT: { gallery: { equals: gallery } } },
             { categoryId: { not: categoryId } },
+            ...informationChanges,
           ],
         },
         data: fields,

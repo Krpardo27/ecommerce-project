@@ -1,4 +1,7 @@
-import { loadProductFilterFields, loadProductTable } from "@/src/features/admin/catalog-table-data";
+import {
+  loadProductFilterFields,
+  loadProductTable,
+} from "@/src/features/admin/catalog-table-data";
 import { readProductFilters } from "@/src/features/admin/catalog-table-filters";
 import {
   productSortColumns,
@@ -18,7 +21,8 @@ export default async function DiscountsPage({
   const query = readCatalogTableQuery(params, productSortColumns);
   const filters = readProductFilters(params, true);
   const [data, filterFields] = await Promise.all([
-    loadProductTable({ ...query, filters, offersOnly: true }), loadProductFilterFields(true),
+    loadProductTable({ ...query, filters, offersOnly: true }),
+    loadProductFilterFields(true),
   ]);
   return (
     <div className="space-y-5">

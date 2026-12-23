@@ -22,7 +22,13 @@ export default async function EditSitePage({
   if (id === null) notFound();
   const page = await prisma.sitePage.findUnique({
     where: { id },
-    select: { title: true, description: true, slug: true, blocks: true, publishedAt: true },
+    select: {
+      title: true,
+      description: true,
+      slug: true,
+      blocks: true,
+      publishedAt: true,
+    },
   });
   if (!page) notFound();
   const blocks = readPageBlocks(page.blocks);

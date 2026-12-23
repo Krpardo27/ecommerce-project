@@ -96,10 +96,11 @@ export async function cancelPendingOrder(
     return { status: "cancelled" as const, productIds: restoredIds };
   });
 
-  if (result.status === "missing")
-    return { error: "El pedido ya no existe." };
+  if (result.status === "missing") return { error: "El pedido ya no existe." };
   if (result.status === "already-cancelled")
-    return { success: "El pedido ya estaba cancelado; no se modificó el stock." };
+    return {
+      success: "El pedido ya estaba cancelado; no se modificó el stock.",
+    };
   if (result.status === "not-pending")
     return {
       error:

@@ -27,7 +27,7 @@ function ResetForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(SetPasswordSchema),
     mode: "all",
@@ -48,15 +48,19 @@ function ResetForm() {
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)}>
-      <FormLabel htmlFor="newsPassword">Nueva contraseña:</FormLabel>
+      <FormLabel htmlFor="newPassword">Nueva contraseña:</FormLabel>
       <PasswordInput
-        id="newsPassword"
+        id="newPassword"
         autoComplete="new-password"
         placeholder="Ingresa tu nueva contraseña"
         {...register("newPassword")}
+        aria-invalid={Boolean(errors.newPassword)}
+        aria-describedby={errors.newPassword ? "new-password-error" : undefined}
       />
       {errors.newPassword && (
-        <FormErrors>{errors.newPassword.message}</FormErrors>
+        <FormErrors id="new-password-error">
+          {errors.newPassword.message}
+        </FormErrors>
       )}
 
       <FormLabel htmlFor="confirmPassword">Confirmar contraseña:</FormLabel>
@@ -65,11 +69,20 @@ function ResetForm() {
         autoComplete="new-password"
         placeholder="Confirma tu nueva contraseña"
         {...register("confirmPassword")}
+        aria-invalid={Boolean(errors.confirmPassword)}
+        aria-describedby={
+          errors.confirmPassword ? "confirm-password-error" : undefined
+        }
       />
       {errors.confirmPassword && (
-        <FormErrors>{errors.confirmPassword.message}</FormErrors>
+        <FormErrors id="confirm-password-error">
+          {errors.confirmPassword.message}
+        </FormErrors>
       )}
-      <FormSubmit value="Restablecer contraseña" />
+      <FormSubmit
+        disabled={isSubmitting}
+        value={isSubmitting ? "Restableciendo…" : "Restablecer contraseña"}
+      />
     </Form>
   );
 }

@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     );
 
   const products = await prisma.product.findMany({
-    where: { id: { in: input.data.productIds } },
+    where: { isActive: true, id: { in: input.data.productIds } },
     select: { id: true, stock: true },
   });
   const stockById = new Map(

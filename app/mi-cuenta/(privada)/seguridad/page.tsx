@@ -7,6 +7,7 @@ export const metadata = { title: generatePageTitle("Seguridad y sesiones") };
 
 export default async function Page() {
   const session = await requireDashboardSession();
-  if (accountHome(session) === "/admin/dashboard") redirect("/admin/dashboard/cuenta/seguridad");
+  if (accountHome(session) === "/admin/dashboard")
+    redirect("/admin/dashboard/cuenta/seguridad");
   return <AccountSecurity />;
 }

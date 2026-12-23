@@ -144,12 +144,10 @@ export default function CatalogFilters({
       }}
       onChange={(event) => {
         const target: EventTarget = event.target;
-        if (
-          !(
-            target instanceof HTMLInputElement ||
-            target instanceof HTMLSelectElement
-          )
-        )
+        if (!(
+          target instanceof HTMLInputElement ||
+          target instanceof HTMLSelectElement
+        ))
           return;
         const { name } = target;
         const discrete =

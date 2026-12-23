@@ -7,6 +7,9 @@ export const metadata = { title: generatePageTitle("Mi perfil") };
 
 export default async function Page() {
   const session = await requireDashboardSession();
-  if (accountHome(session) === "/admin/dashboard") redirect("/admin/dashboard/cuenta");
-  return <PersonalProfile name={session.user.name} email={session.user.email} />;
+  if (accountHome(session) === "/admin/dashboard")
+    redirect("/admin/dashboard/cuenta");
+  return (
+    <PersonalProfile name={session.user.name} email={session.user.email} />
+  );
 }

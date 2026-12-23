@@ -4,6 +4,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import Image from "next/image";
 import Link from "next/link";
 import { FiImage } from "react-icons/fi";
+import { isProductImage } from "@/src/features/products/product-images";
 import { formatPriceCLP } from "@/src/utils/formatPrice";
 import {
   inventoryStatusForStock,
@@ -19,6 +20,12 @@ import type { ProductTableRow } from "../../catalog-table-data";
 import type { CatalogFilterField } from "../../catalog-table-filters";
 import InventoryQuantityEditor from "./InventoryQuantityEditor";
 
+function activeOffer({ price, discountPrice }: ProductTableRow) {
+  return discountPrice !== null && discountPrice >= 0 && discountPrice < price
+    ? discountPrice
+    : null;
+}
+
 const nameColumn: ColumnDef<ProductTableRow> = {
   accessorKey: "name",
   header: "Producto",
@@ -27,7 +34,7 @@ const nameColumn: ColumnDef<ProductTableRow> = {
   cell: ({ row: { original: product } }) => (
     <div className="flex items-center gap-3">
       <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-zinc-200 bg-zinc-50 text-zinc-500">
-        {product.image.startsWith("/images/") ? (
+        {isProductImage(product.image) ? (
           <Image
             src={product.image}
             alt=""
@@ -39,12 +46,19 @@ const nameColumn: ColumnDef<ProductTableRow> = {
           <FiImage aria-hidden="true" />
         )}
       </span>
-      <Link
-        className="font-semibold wrap-anywhere text-zinc-950 hover:underline"
-        href={`${productsPath}/${product.id}`}
-      >
-        {product.name}
-      </Link>
+      <div className="min-w-0">
+        <Link
+          className="font-semibold wrap-anywhere text-zinc-950 hover:underline"
+          href={`${productsPath}/${product.id}`}
+        >
+          {product.name}
+        </Link>
+        {product.sku && (
+          <p className="text-xs text-zinc-600 wrap-anywhere">
+            SKU: {product.sku}
+          </p>
+        )}
+      </div>
     </div>
   ),
 };
@@ -60,15 +74,15 @@ const catalogColumns: ColumnDef<ProductTableRow>[] = [
   categoryColumn,
   {
     id: "price",
-    accessorFn: (product) => product.discountPrice ?? product.price,
+    accessorFn: (product) => activeOffer(product) ?? product.price,
     header: "Precio",
     meta: { align: "right" },
     cell: ({ row: { original: product } }) => (
       <>
         <span className="font-semibold">
-          {formatPriceCLP(product.discountPrice ?? product.price)}
+          {formatPriceCLP(activeOffer(product) ?? product.price)}
         </span>
-        {product.discountPrice !== null && (
+        {activeOffer(product) !== null && (
           <del className="block text-xs text-zinc-500">
             {formatPriceCLP(product.price)}
           </del>
@@ -84,11 +98,35 @@ const catalogColumns: ColumnDef<ProductTableRow>[] = [
   },
 ];
 
+const publicationColumns: ColumnDef<ProductTableRow>[] = [
+  {
+    accessorKey: "isActive",
+    header: "Publicación",
+    enableSorting: false,
+    cell: ({ row }) => (row.original.isActive ? "Publicado" : "Desactivado"),
+  },
+  {
+    accessorKey: "createdAt",
+    header: "Creación",
+    cell: ({ row }) =>
+      row.original.createdAt
+        ? new Intl.DateTimeFormat("es-CL", {
+            dateStyle: "medium",
+            timeZone: "UTC",
+          }).format(row.original.createdAt)
+        : "Sin fecha",
+  },
+];
+
 const readOnlyStockColumn: ColumnDef<ProductTableRow> = {
   accessorKey: "stock",
   header: "Stock",
   meta: { align: "right" },
-  cell: ({ row: { original: { stock } } }) =>
+  cell: ({
+    row: {
+      original: { stock },
+    },
+  }) =>
     stock === 0 ? (
       <span className="rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-900">
         0 · Agotado
@@ -112,7 +150,11 @@ function editableStockColumn(header: string): ColumnDef<ProductTableRow> {
 }
 
 const productColumns = [...catalogColumns, readOnlyStockColumn];
-const editableProductColumns = [...catalogColumns, editableStockColumn("Stock")];
+const editableProductColumns = [
+  ...catalogColumns,
+  editableStockColumn("Stock"),
+  ...publicationColumns,
+];
 
 const inventoryColumns: ColumnDef<ProductTableRow>[] = [
   nameColumn,
@@ -210,7 +252,7 @@ export default function ProductCatalogTable({
             ? "Tabla de productos en oferta"
             : "Tabla de productos"
       }
-      searchLabel="Buscar productos"
+      searchLabel="Buscar por nombre o SKU"
       emptyMessage={
         props.query || hasFilters
           ? "No hay productos que coincidan con la búsqueda o los filtros."

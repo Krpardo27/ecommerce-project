@@ -1,7 +1,11 @@
 import type { CatalogProduct } from "@/src/features/products/catalog";
 import ProductCarousel from "../ProductCarousel";
 
-export default function FlashSales({ products }: { products: readonly CatalogProduct[] }) {
+export default function FlashSales({
+  products,
+}: {
+  products: readonly CatalogProduct[];
+}) {
   return (
     <ProductCarousel
       label="Ofertas"

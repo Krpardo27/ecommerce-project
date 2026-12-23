@@ -1,6 +1,9 @@
 import { connection } from "next/server";
 import { prisma } from "@/src/lib/prisma";
-import type { CatalogProduct } from "@/src/features/products/catalog";
+import {
+  catalogProductSelect,
+  type CatalogProduct,
+} from "@/src/features/products/catalog";
 import Hero from "@/src/features/home/components/hero/Hero";
 import FlashSales from "@/src/features/home/components/flashsales/FlashSales";
 import CategoriesSection from "@/src/features/home/components/categories/CategoriesSection";
@@ -31,16 +34,25 @@ export default async function HomePage() {
       },
       orderBy: { name: "asc" },
     }),
-    prisma.product.findMany({ take: 8, orderBy: { id: "desc" } }),
     prisma.product.findMany({
-      where: { discountPrice: { gte: 0, lt: prisma.product.fields.price } },
+      where: { isActive: true },
+      select: catalogProductSelect,
+      take: 8,
+      orderBy: { id: "desc" },
+    }),
+    prisma.product.findMany({
+      where: {
+        isActive: true,
+        discountPrice: { gte: 0, lt: prisma.product.fields.price },
+      },
+      select: catalogProductSelect,
       take: 8,
       orderBy: { id: "asc" },
     }),
     prisma.$queryRaw<
       CatalogProduct[]
     >`SELECT id, name, slug, description, price, "discountPrice", image, stock FROM "Product"
-      WHERE "discountPrice" >= 0 AND "discountPrice" < price
+      WHERE "isActive" AND "discountPrice" >= 0 AND "discountPrice" < price
       ORDER BY ("price" - "discountPrice")::float / price DESC, id ASC LIMIT 5`,
   ]);
   const [promo, ...topDiscounts] = bestDiscounts;

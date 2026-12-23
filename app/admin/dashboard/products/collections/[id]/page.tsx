@@ -49,6 +49,7 @@ export default async function EditCollectionPage({
   const search = await searchParams;
   const before = parseProductId(search.antes);
   const query = readCatalogQuery(search.q);
+  const term = matchCatalogName(query);
   const path = `${collectionsPath}/${id}`;
   const [members, candidates] = await Promise.all([
     prisma.product.findMany({
@@ -62,7 +63,7 @@ export default async function EditCollectionPage({
     }),
     prisma.product.findMany({
       where: {
-        name: matchCatalogName(query),
+        OR: term ? [{ name: term }, { sku: term }] : undefined,
         collections: { none: { collectionId: id } },
       },
       select: { id: true, name: true },
@@ -99,7 +100,7 @@ export default async function EditCollectionPage({
           <CatalogSearch
             path={path}
             value={query}
-            label="Buscar productos para agregar"
+            label="Buscar por nombre o SKU para agregar"
           />
           <AddCollectionProduct
             action={changeCollectionProduct.bind(null, id, "add")}

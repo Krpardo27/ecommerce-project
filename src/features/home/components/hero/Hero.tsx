@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Product } from "@/src/generated/prisma/client";
+import type { CatalogProduct } from "@/src/features/products/catalog";
 import { storeName } from "@/src/shared/brand";
 import Categories, { type RootCategory } from "./Categories";
 import HeroCarousel from "./HeroCarousel";
@@ -8,7 +8,7 @@ export default function Hero({
   products,
   categories,
 }: {
-  products: Product[];
+  products: CatalogProduct[];
   categories: RootCategory[];
 }) {
   return (
@@ -27,14 +27,22 @@ export default function Hero({
           Ver todo el catálogo
         </Link>
       </header>
-      <div className="grid items-start gap-4 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
+      <div
+        className={`grid items-start gap-4 ${categories.length ? "lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8" : ""}`}
+      >
         <Categories categories={categories} />
         {products.length ? (
           <HeroCarousel products={products} />
         ) : (
-          <p className="flex min-h-48 items-end bg-black p-8 text-xl text-white">
-            El catálogo aún no tiene productos.
-          </p>
+          <div className="flex min-h-48 flex-col justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-5 py-8 sm:px-8">
+            <h2 className="text-xl font-semibold text-zinc-950 sm:text-2xl">
+              Catálogo en preparación
+            </h2>
+            <p className="max-w-prose text-sm text-zinc-600 sm:text-base">
+              Estamos preparando nuestra selección de componentes gamer. Por
+              ahora no hay productos disponibles para comprar.
+            </p>
+          </div>
         )}
       </div>
     </section>

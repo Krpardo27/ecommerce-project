@@ -7,6 +7,7 @@ import { orderOwner } from "@/src/features/checkout/order-owner";
 import { quoteOrder } from "@/src/features/checkout/quote";
 import { revalidatePath } from "next/cache";
 import { createHash } from "node:crypto";
+import { findOwnedAddress } from "@/src/features/addresses/repository";
 
 type CreateOrderResult =
   | { orderId: string; error?: never }
@@ -28,10 +29,19 @@ export async function createOrder(data: unknown): Promise<CreateOrderResult> {
   try {
     const owner = await orderOwner();
     if (!owner) return { error: "Activa las cookies para realizar el pedido." };
-    const { items, requestKey, ...delivery } = result.data;
+    const { items, requestKey, savedAddressId, ...delivery } = result.data;
+    if (savedAddressId && !owner.userId)
+      return { error: "Inicia sesión para usar una dirección guardada." };
     items.sort((a, b) => a.productId - b.productId);
     const requestHash = createHash("sha256")
-      .update(JSON.stringify([requestKey, delivery, items]))
+      .update(
+        JSON.stringify([
+          requestKey,
+          delivery,
+          items,
+          ...(savedAddressId ? [savedAddressId] : []),
+        ]),
+      )
       .digest("hex");
     const replay = () =>
       prisma.order.findFirst({
@@ -48,7 +58,7 @@ export async function createOrder(data: unknown): Promise<CreateOrderResult> {
               Parameters<typeof quoteOrder>[1]
             >`
           SELECT id, name, image, price, "discountPrice", stock FROM "Product"
-          WHERE id IN (${Prisma.join(items.map((item) => item.productId))}) ORDER BY id FOR NO KEY UPDATE
+          WHERE "isActive" AND id IN (${Prisma.join(items.map((item) => item.productId))}) ORDER BY id FOR NO KEY UPDATE
         `;
             const saved = await tx.order.findFirst({
               where: { requestKey },
@@ -69,12 +79,53 @@ export async function createOrder(data: unknown): Promise<CreateOrderResult> {
                       "El intento no coincide. Revisa tus pedidos antes de continuar.",
                   };
             }
+            const address =
+              savedAddressId && owner.userId
+                ? await findOwnedAddress(tx, owner.userId, savedAddressId)
+                : null;
+            if (savedAddressId && !address)
+              return {
+                error:
+                  "La dirección seleccionada ya no está disponible. Selecciona otra e inténtalo de nuevo.",
+              };
+            if (
+              address &&
+              (address.street !== delivery.street ||
+                address.number !== delivery.number ||
+                address.region !== delivery.region ||
+                address.commune !== delivery.commune ||
+                (address.apartment ?? "") !== (delivery.apartment ?? "") ||
+                address.receiverName !== delivery.receiverName ||
+                address.receiverLastName !== delivery.receiverLastName ||
+                address.phone !== delivery.phone)
+            )
+              return {
+                error:
+                  "La dirección cambió. Vuelve a seleccionarla antes de confirmar el pedido.",
+              };
+
             const quote = quoteOrder(items, products);
             if (quote.error) return { error: quote.error };
             const [order] = await tx.order.createManyAndReturn({
               skipDuplicates: true,
               data: {
                 ...delivery,
+                shippingAddress: {
+                  receiverName: delivery.receiverName,
+                  receiverLastName: delivery.receiverLastName,
+                  phone: delivery.phone,
+                  street: delivery.street,
+                  number: delivery.number,
+                  apartment: delivery.apartment || null,
+                  region: delivery.region,
+                  commune: delivery.commune,
+                  country: address?.country ?? "CL",
+                  city: address?.city ?? null,
+                  postalCode: address?.postalCode ?? null,
+                  references: address?.references ?? null,
+                  latitude: address?.latitude ?? null,
+                  longitude: address?.longitude ?? null,
+                },
                 ...owner,
                 requestKey,
                 requestHash,

@@ -7,9 +7,12 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
+    "format": "prettier --write \"app/**/*.tsx\" \"src/**/*.tsx\"",
+    "format:check": "prettier --check \"app/**/*.tsx\" \"src/**/*.tsx\"",
     "typecheck": "tsc --noEmit",
     "db:migrate:deploy": "prisma migrate deploy",
-    "test": "tsx --test src/features/admin/catalog-table.test.ts src/features/admin/categories/*.test.ts src/features/admin/dashboard/period.test.ts src/features/admin/pages/*.test.ts src/features/admin/products/*.test.ts src/features/admin/products/actions/*.test.ts app/api/catalogo/stock/route.test.ts prisma/catalog.test.ts src/features/products/catalog-filters.test.ts src/features/mercadolibre/*.test.ts src/features/auth/services/*.test.ts src/features/contact/draft.test.ts src/features/favoritos/*.test.ts src/features/checkout/*.test.ts src/emails/templates/*.test.ts src/emails/services/*.test.ts src/lib/read-bounded-json.test.ts src/shared/components/forms/Form.test.tsx"
+    "test:components": "vitest run",
+    "test": "tsx --test src/features/admin/catalog-table.test.ts src/features/admin/categories/*.test.ts src/features/admin/dashboard/period.test.ts src/features/admin/pages/*.test.ts src/features/admin/products/*.test.ts src/features/admin/products/actions/*.test.ts app/api/catalogo/stock/route.test.ts prisma/catalog.test.ts src/features/products/catalog-filters.test.ts src/features/auth/services/*.test.ts src/features/contact/draft.test.ts src/features/favoritos/*.test.ts src/features/checkout/*.test.ts src/emails/templates/*.test.ts src/emails/services/*.test.ts src/lib/read-bounded-json.test.ts src/shared/components/forms/Form.test.tsx"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.0",
@@ -18,13 +21,18 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@tanstack/react-table": "^8.21.3",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
     "better-auth": "^1.7.27",
+    "cloudinary": "^2.12.0",
     "clsx": "^2.1.1",
     "dotenv": "^17.4.2",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.38.0",
     "next": "16.4.6",
+    "next-cloudinary": "^7.1.1",
     "nodemailer": "^10.6.1",
     "pg": "^8.20.0",
     "react": "19.2.4",
@@ -47,16 +55,22 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^20",
     "@types/nodemailer": "^8.0.0",
     "@types/pg": "^8.20.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
     "prisma": "^7.10.1",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }

@@ -135,6 +135,21 @@ test("añadir desde el catálogo respeta el stock mostrado sin cambiar el carrit
   store().clearCart();
 });
 
+test("el carrito conserva una portada de Cloudinary autorizada y rechaza otras cuentas", () => {
+  const store = useStore.getState;
+  store().clearCart();
+  try {
+    const image = "https://res.cloudinary.com/kpardo-cloud/image/upload/v1/ecommerce-products/abc.png";
+    const item = { ...product, image };
+    assert.deepEqual(store().addToCart(item, 1), { status: "added", quantity: 1 });
+    const external = { ...item, id: item.id + 1, image: image.replace("kpardo-cloud", "otra-cuenta") };
+    assert.deepEqual(store().addToCart(external, 1), { status: "invalid" });
+    assert.deepEqual(restoreCart([...store().cart, { ...external, quantity: 1 }]), [{ ...item, quantity: 1 }]);
+  } finally {
+    store().clearCart();
+  }
+});
+
 test("el carrito limita el incremento a la disponibilidad consultada", () => {
   const store = useStore.getState;
   store().clearCart();

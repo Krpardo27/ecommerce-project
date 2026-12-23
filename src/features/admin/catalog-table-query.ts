@@ -6,6 +6,7 @@ export const productSortColumns = [
   "price",
   "collections",
   "stock",
+  "createdAt",
 ] as const;
 export const inventorySortColumns = ["name", "category", "stock"] as const;
 export const collectionSortColumns = ["name", "products"] as const;

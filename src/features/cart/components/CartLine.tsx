@@ -37,7 +37,9 @@ export default function CartLine({
         />
       </div>
       <div className="min-w-0 self-center">
-        <h2 className="wrap-break-word font-semibold leading-snug">{item.name}</h2>
+        <h2 className="wrap-break-word font-semibold leading-snug">
+          {item.name}
+        </h2>
         <div className="mt-1 text-sm">
           <span className="sr-only">Precio unitario: </span>
           <ProductPrice price={item.price} discountPrice={item.discountPrice} />

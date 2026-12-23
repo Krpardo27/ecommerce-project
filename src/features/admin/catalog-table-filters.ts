@@ -60,6 +60,7 @@ export const orderFilters: CatalogFilterField[] = [
 export function readProductFilters(params: Params, offersOnly: boolean) {
   return {
     categoria: readCategoryFilter(params),
+    ...(!offersOnly ? { coleccion: readCatalogId(params.coleccion), publicacion: option(params.publicacion, ["activos", "inactivos"] as const) } : {}),
     oferta: offersOnly
       ? undefined
       : option(params.oferta, ["si", "no"] as const),
@@ -74,9 +75,13 @@ export function readInventoryFilters(params: Params) {
 }
 
 function readCategoryFilter(params: Params) {
+  return readCatalogId(params.categoria);
+}
+
+function readCatalogId(value: Params[string]) {
   const id =
-    typeof params.categoria === "string" && /^[1-9]\d*$/.test(params.categoria)
-      ? Number(params.categoria)
+    typeof value === "string" && /^[1-9]\d*$/.test(value)
+      ? Number(value)
       : 0;
   return id > 0 && id <= 2147483647 ? String(id) : undefined;
 }
