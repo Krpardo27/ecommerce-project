@@ -67,6 +67,11 @@ export default function Footer() {
                   Contacto
                 </Link>
               </li>
+              <li>
+                <Link href="/mercadolibre" className="hover:text-white">
+                  Productos en Mercado Libre
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
