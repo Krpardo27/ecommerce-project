@@ -70,10 +70,7 @@ export async function GET(request: NextRequest) {
   if (!code || code.length > 2048)
     return redirectToAdmin(request, "authorization_failed");
 
-  const configStatus = getMercadoLibreConfigStatus(
-    process.env,
-    request.nextUrl.origin,
-  );
+  const configStatus = getMercadoLibreConfigStatus();
   if (!configStatus.ready)
     return redirectToAdmin(
       request,

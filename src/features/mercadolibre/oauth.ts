@@ -55,11 +55,7 @@ export class MercadoLibreIntegrationError extends Error {
   }
 }
 
-function isValidRedirectUri(
-  value: string,
-  production: boolean,
-  requestOrigin?: string,
-) {
+function isValidRedirectUri(value: string, production: boolean) {
   try {
     const url = new URL(value);
     const localHttp =
@@ -68,7 +64,6 @@ function isValidRedirectUri(
       ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
     return (
       (url.protocol === "https:" || localHttp) &&
-      (!requestOrigin || url.origin === requestOrigin) &&
       !url.username &&
       !url.password &&
       !url.search &&
@@ -82,7 +77,6 @@ function isValidRedirectUri(
 
 export function getMercadoLibreConfigStatus(
   environment: MercadoLibreEnvironment = process.env,
-  requestOrigin?: string,
 ): MercadoLibreConfigStatus {
   const appId =
     environment.MERCADOLIBRE_APP_ID?.trim() ||
@@ -98,9 +92,7 @@ export function getMercadoLibreConfigStatus(
 
   if (missing.length || !appId || !clientSecret || !redirectUri)
     return { ready: false, missing, invalidRedirectUri: false };
-  if (
-    !isValidRedirectUri(redirectUri, environment.NODE_ENV === "production", requestOrigin)
-  )
+  if (!isValidRedirectUri(redirectUri, environment.NODE_ENV === "production"))
     return { ready: false, missing: [], invalidRedirectUri: true };
 
   return {

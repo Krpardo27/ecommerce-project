@@ -60,15 +60,6 @@ test("valida las variables privadas y exige el callback exacto", () => {
   const status = getMercadoLibreConfigStatus(environment);
   assert.equal(status.ready, true);
   if (status.ready) assert.equal(status.config.appId, "test-app-id");
-  assert.equal(
-    getMercadoLibreConfigStatus(environment, new URL(config.redirectUri).origin)
-      .ready,
-    true,
-  );
-  assert.deepEqual(
-    getMercadoLibreConfigStatus(environment, "http://localhost:3000"),
-    { ready: false, missing: [], invalidRedirectUri: true },
-  );
 
   const invalid = getMercadoLibreConfigStatus({
     ...environment,

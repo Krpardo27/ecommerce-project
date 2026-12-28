@@ -19,7 +19,7 @@ const statusMessages: Record<string, string> = {
   invalid_state:
     "La solicitud de autorización venció o no pudo validarse. Inicia el proceso nuevamente.",
   invalid_redirect_uri:
-    "La URI de retorno debe usar el mismo origen desde el que iniciaste la autorización y terminar en /api/auth/mercadolibre/callback, sin parámetros adicionales. Usa HTTPS fuera de desarrollo local.",
+    "La URI configurada debe ser HTTPS y terminar en /api/auth/mercadolibre/callback, sin parámetros adicionales.",
   configuration_missing:
     "Faltan variables privadas de Mercado Libre o BETTER_AUTH_SECRET en el servidor.",
   admin_required:
@@ -123,7 +123,6 @@ export default async function MercadoLibreIntegrationPage({
       {config.ready ? (
         <Link
           href="/api/auth/mercadolibre"
-          prefetch={false}
           className="inline-flex min-h-11 items-center rounded-lg bg-red-800 px-4 py-2 text-sm font-semibold text-white hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800"
         >
           {connection ? "Reautorizar cuenta" : "Autorizar cuenta de vendedor"}

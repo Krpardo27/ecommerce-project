@@ -25,10 +25,7 @@ export async function GET(request: NextRequest) {
   if (session.session.impersonatedBy || !hasRole(session.user.role, "admin"))
     return NextResponse.json({ error: "No autorizado." }, { status: 403 });
 
-  const configStatus = getMercadoLibreConfigStatus(
-    process.env,
-    request.nextUrl.origin,
-  );
+  const configStatus = getMercadoLibreConfigStatus();
   if (!configStatus.ready) {
     const destination = new URL(
       "/admin/dashboard/integraciones/mercadolibre",
