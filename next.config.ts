@@ -38,10 +38,13 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: ["*", "*/*"].map((pattern) => ({
-      protocol: "https" as const, hostname: "res.cloudinary.com", port: "",
-      pathname: `${productCloudPath}v*/ecommerce-products/${pattern}`, search: "",
-    })),
+    remotePatterns: [
+      ...["*", "*/*"].map((pattern) => ({
+        protocol: "https" as const, hostname: "res.cloudinary.com", port: "",
+        pathname: `${productCloudPath}v*/ecommerce-products/${pattern}`, search: "",
+      })),
+      { protocol: "https", hostname: "**.mlstatic.com", port: "", pathname: "/**" },
+    ],
     maximumRedirects: 0,
   },
   async headers() {

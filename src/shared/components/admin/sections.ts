@@ -7,6 +7,7 @@ import {
   FiGrid,
   FiImage,
   FiLayers,
+  FiLink,
   FiPackage,
   FiPercent,
   FiShoppingCart,
@@ -61,6 +62,14 @@ export const cmsSections: (AdminLink & {
       { url: categoriesPath, text: "Categorías", icon: FiGrid },
       { url: inventoryPath, text: "Inventario", icon: FiArchive },
     ],
+  },
+  {
+    group: "Tienda",
+    icon: FiLink,
+    url: "/admin/dashboard/integraciones/mercadolibre",
+    text: "Mercado Libre",
+    matchSubpaths: true,
+    description: "Conecta la cuenta y consulta sus publicaciones activas.",
   },
   {
     group: "Tienda",
